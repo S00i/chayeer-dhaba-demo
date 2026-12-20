@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>চায়ের ধাবা শ্যামনগর — প্রত্যেক চুমুকে ইন্সপিরেশন (ডেমো প্রিভিউ)</title>
+  <meta name="description" content="চায়ের ধাবা শ্যামনগর (ডেমো প্রিভিউ) — কল্যাণী এক্সপ্রেসওয়ের পাশে খোলামেলা বাগান, বাঁশের ট্রি-হাউস, বাচ্চাদের পার্ক, কুলহাদ চা, স্ন্যাক্স এবং ১০০–৩০০ জনের পিকনিক ও ইভেন্ট প্যাকেজ।">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700&family=Hind+Siliguri:wght@400;600;700&display=swap">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root {
+      --red: #B82925;
+      --red-dark: #8F1D1A;
+      --cream: #FBF6EE;
+      --cream-alt: #F3E6D3;
+      --card: #FFFDF9;
+      --kulhad: #6F3E22;
+      --ink: #24140E;
+      --muted: #5E4738;
+      --gold: #F0B43C;
+      --border: #DECBB4;
+      --font-display: 'Baloo Da 2', 'Hind Siliguri', 'Noto Sans Bengali', 'Nirmala UI', system-ui, sans-serif;
+      --font-body: 'Hind Siliguri', 'Noto Sans Bengali', 'Nirmala UI', 'Kohinoor Bangla', system-ui, sans-serif;
+      --container: 70rem;
+      --radius: 1rem;
+      --radius-sm: 0.625rem;
+      --shadow: 0 10px 28px rgba(36, 20, 14, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-padding-top: 5.5rem;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--ink);
+      background-color: var(--cream);
+      overflow-x: clip;
+    }
+
+    h1, h2, h3, p, ul, ol, figure, blockquote {
+      margin-top: 0;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      line-height: 1.35;
+      color: var(--ink);
+      overflow-wrap: break-word;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: var(--red-dark);
+      text-underline-offset: 3px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--red-dark);
+      outline-offset: 2px;
+    }
+
+    .hero :focus-visible,
+    .site-footer :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      z-index: 200;
+      padding: 0.75rem 1.25rem;
+      background-color: var(--red-dark);
+      color: #FFFFFF;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+    }
+
+    .skip-link:focus {
+      top: 0.75rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .svg-sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 4vw, 2rem);
+    }
+
+    .section {
+      padding: clamp(3rem, 6vw, 4.5rem) 0;
+    }
+
+    .section--alt {
+      background-color: var(--cream-alt);
+    }
+
+    .section-header {
+      max-width: 44rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      margin-bottom: 0.5rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background-color: var(--gold);
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.75rem 1.35rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+      text-decoration: none;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn--primary {
+      background-color: var(--red);
+      color: #FFFFFF;
+    }
+
+    .btn--primary:hover {
+      background-color: var(--red-dark);
+    }
+
+    .btn--secondary {
+      background-color: var(--kulhad);
+      color: #FFFFFF;
+    }
+
+    .btn--secondary:hover {
+      background-color: #552E18;
+    }
+
+    .btn--outline-light {
+      background-color: transparent;
+      border-color: var(--gold);
+      color: #FBF6EE;
+    }
+
+    .btn--outline-light:hover {
+      background-color: rgba(240, 180, 60, 0.16);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .btn,
+      .menu-tab,
+      .menu-card,
+      .package-card,
+      .amenity-card,
+      .gallery-card,
+      .nav-link {
+        transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .package-card:hover,
+      .amenity-card:hover,
+      .gallery-card:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      min-height: 68px;
+      background: rgba(251, 246, 238, 0.96);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 68px;
+      position: relative;
+    }
+
+    .brand-compact {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--ink);
+      min-height: 44px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand-compact__svg {
+      width: clamp(9rem, 52vw, 11.75rem);
+      height: auto;
+    }
+
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--kulhad);
+      background-color: var(--card);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 0.75rem 0 1rem;
+    }
+
+    .js .site-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      padding: 1rem clamp(1rem, 4vw, 2rem);
+      background-color: var(--card);
+      border-bottom: 2px solid var(--kulhad);
+      box-shadow: var(--shadow);
+    }
+
+    .js .site-nav.is-open {
+      display: flex;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+
+    .nav-link:hover {
+      background-color: var(--cream-alt);
+      color: var(--red-dark);
+    }
+
+    @media (min-width: 64rem) {
+      .nav-toggle {
+        display: none;
+      }
+
+      .site-nav,
+      .js .site-nav {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+      }
+
+      .nav-link {
+        padding: 0.5rem 0.65rem;
+        white-space: nowrap;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #24140E 0%, #3A1712 52%, #4A1A15 100%);
+      color: #FBF6EE;
+      padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-grid > * {
+      min-width: 0;
+    }
+
+    @media (min-width: 64rem) {
+      .hero-grid {
+        grid-template-columns: 1.2fr 1fr;
+        gap: 3rem;
+      }
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.4;
+      background-color: rgba(251, 246, 238, 0.12);
+      border: 1px solid rgba(240, 180, 60, 0.45);
+      color: #FBF6EE;
+    }
+
+    .hero-pill--demo {
+      background-color: var(--gold);
+      color: var(--ink);
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    .hero-rating-wrap {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-rating-caption {
+      font-size: 0.78rem;
+      color: #F3E6D3;
+    }
+
+    .hero-emblem {
+      width: min(100%, 23rem);
+      height: auto;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      color: #FFFFFF;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .hero-sub {
+      color: #F3E6D3;
+      max-width: 38rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .hero-visual {
+      background: radial-gradient(circle at 50% 45%, rgba(240, 180, 60, 0.16), rgba(36, 20, 14, 0.25) 70%);
+      border: 1px solid rgba(240, 180, 60, 0.35);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .hero-scene-svg {
+      width: 100%;
+      height: auto;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes steamDrift {
+        0%, 100% {
+          transform: translateY(0) scaleX(1);
+          opacity: 0.75;
+        }
+        50% {
+          transform: translateY(-6px) scaleX(1.06);
+          opacity: 1;
+        }
+      }
+
+      @keyframes bulbGlow {
+        0%, 100% {
+          opacity: 0.82;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      .steam-wisp {
+        transform-box: fill-box;
+        transform-origin: center bottom;
+        animation: steamDrift 3.6s ease-in-out infinite;
+      }
+
+      .steam-wisp--delay {
+        animation-delay: 1.2s;
+      }
+
+      .string-bulb {
+        animation: bulbGlow 2.8s ease-in-out infinite;
+      }
+
+      .string-bulb--alt {
+        animation-delay: 1.4s;
+      }
+    }
+
+    /* Menu Section */
+    .menu-tabs {
+      display: none;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 0.25rem 0 0.75rem;
+      margin-bottom: 1.5rem;
+      scrollbar-width: thin;
+    }
+
+    .js .menu-tabs {
+      display: flex;
+    }
+
+    @media (min-width: 64rem) {
+      .js .menu-tabs {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+    }
+
+    .menu-tab {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--kulhad);
+      background-color: var(--card);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.35;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .menu-tab:hover {
+      background-color: var(--cream-alt);
+    }
+
+    .menu-tab[aria-selected="true"] {
+      background-color: var(--red);
+      border-color: var(--red);
+      color: #FFFFFF;
+    }
+
+    .menu-panel {
+      margin-bottom: 2.25rem;
+    }
+
+    .js .menu-panel[hidden] {
+      display: none;
+    }
+
+    .menu-panel__title {
+      color: var(--kulhad);
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    @media (min-width: 48rem) {
+      .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 64rem) {
+      .menu-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .menu-card {
+      min-width: 0;
+      overflow-wrap: break-word;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1rem 1.1rem;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .menu-card__name {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .menu-card__price {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background-color: var(--gold);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .menu-card__wa {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      align-self: flex-start;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--kulhad);
+      background-color: var(--cream);
+      color: var(--kulhad);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .menu-card__wa:hover {
+      background-color: var(--kulhad);
+      color: #FFFFFF;
+    }
+
+    /* Picnic Packages */
+    .package-banner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 2rem;
+      background-color: var(--card);
+      border: 2px solid var(--kulhad);
+      border-radius: var(--radius);
+    }
+
+    @media (min-width: 48rem) {
+      .package-banner {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .package-banner__item {
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .package-banner__label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--kulhad);
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 64rem) {
+      .packages-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .package-card {
+      min-width: 0;
+      overflow-wrap: break-word;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--red);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .package-card__price {
+      display: inline-block;
+      margin-bottom: 1rem;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      background-color: var(--gold);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .package-list {
+      padding-left: 1.1rem;
+      margin-bottom: 1.5rem;
+      color: var(--ink);
+    }
+
+    .package-list li {
+      margin-bottom: 0.55rem;
+    }
+
+    .package-card__note {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 48rem) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 64rem) {
+      .gallery-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .gallery-card {
+      min-width: 0;
+      overflow-wrap: break-word;
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-photo {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center;
+      background-color: var(--cream-alt);
+    }
+
+    .gallery-slot {
+      aspect-ratio: 4 / 3;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      gap: 0.5rem;
+      text-align: center;
+    }
+
+    .gallery-slot--ambience { background: linear-gradient(145deg, #2C1A12, #5F351F); color: #FBF6EE; }
+    .gallery-slot--kulhad { background: linear-gradient(145deg, #4B2514, #8F1D1A); color: #FBF6EE; }
+    .gallery-slot--food { background: linear-gradient(145deg, #542816, #963322); color: #FBF6EE; }
+    .gallery-slot--parking { background: linear-gradient(145deg, #2E1D15, #613B26); color: #FBF6EE; }
+
+    .gallery-slot__svg {
+      width: 5.5rem;
+      height: 4.5rem;
+    }
+
+    .gallery-slot__badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background-color: var(--gold);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .gallery-slot__title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #FFFFFF;
+    }
+
+    .gallery-card figcaption {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    /* About, Amenities & Directions */
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+      margin-bottom: 2.75rem;
+    }
+
+    @media (min-width: 48rem) {
+      .amenities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 64rem) {
+      .amenities-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .amenity-card {
+      min-width: 0;
+      overflow-wrap: break-word;
+      padding: 1.25rem;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .amenity-card--park {
+      border-color: var(--kulhad);
+    }
+
+    @media (min-width: 64rem) {
+      .amenity-card--wide {
+        grid-column: span 2;
+      }
+    }
+
+    .amenity-card__icon {
+      width: 3.5rem;
+      height: 3.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .amenity-card h3 {
+      color: var(--kulhad);
+    }
+
+    .amenity-card p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .park-items {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      list-style: none;
+      padding: 0;
+      margin: 0.85rem 0 0;
+    }
+
+    @media (min-width: 48rem) {
+      .park-items {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .park-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--cream);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .park-item svg {
+      width: 1.65rem;
+      height: 1.65rem;
+      flex-shrink: 0;
+    }
+
+    .info-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 48rem) {
+      .info-split {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .info-panel {
+      min-width: 0;
+      overflow-wrap: break-word;
+      padding: 1.5rem;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .info-panel h3 {
+      color: var(--kulhad);
+      margin-bottom: 0.85rem;
+    }
+
+    .route-list {
+      padding-left: 1.2rem;
+      margin-bottom: 0;
+    }
+
+    .route-list li {
+      margin-bottom: 0.65rem;
+    }
+
+    .attractions-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    @media (min-width: 48rem) {
+      .attractions-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .attraction-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 0.8rem;
+      background-color: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+    }
+
+    .attraction-icon {
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      color: var(--kulhad);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 48rem) {
+      .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .contact-card {
+      min-width: 0;
+      overflow-wrap: break-word;
+      padding: 1.5rem;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-card h3 {
+      color: var(--kulhad);
+      margin-bottom: 1rem;
+    }
+
+    .contact-dl {
+      margin: 0;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .contact-dl dt {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--kulhad);
+      font-size: 0.95rem;
+    }
+
+    .contact-dl dd {
+      margin: 0.15rem 0 0;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .phone-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      list-style: none;
+      padding: 0;
+      margin: 0.25rem 0 0;
+    }
+
+    .phone-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--cream);
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .phone-link:hover {
+      border-color: var(--red-dark);
+      color: var(--red-dark);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--ink);
+      color: #FBF6EE;
+      padding: 2.75rem 0 2rem;
+      border-top: 4px solid var(--red);
+    }
+
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid rgba(243, 230, 211, 0.2);
+    }
+
+    @media (min-width: 64rem) {
+      .footer-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-emblem {
+      width: min(100%, 19rem);
+      height: auto;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+    }
+
+    .footer-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: #F3E6D3;
+      font-family: var(--font-display);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer-nav a:hover {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+
+    .footer-disclaimer {
+      margin-top: 1.5rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm);
+      background-color: rgba(240, 180, 60, 0.1);
+      border: 1px solid rgba(240, 180, 60, 0.4);
+      color: #F3E6D3;
+      font-size: 0.92rem;
+    }
+
+    .footer-copy {
+      margin: 1rem 0 0;
+      font-size: 0.875rem;
+      color: #DECBB4;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">মূল বিষয়বস্তুতে যান</a>
+
+  <!-- Reusable SVG Symbols -->
+  <svg class="svg-sprite" aria-hidden="true" width="0" height="0">
+    <defs>
+      <symbol id="temple-icon" viewBox="0 0 24 24">
+        <path d="M12 2L13.5 5H10.5L12 2Z" fill="currentColor"/>
+        <path d="M8 8C8 6.5 9.8 5.2 12 5.2C14.2 5.2 16 6.5 16 8H8Z" fill="currentColor"/>
+        <path d="M5 12C5 10 8.1 8.5 12 8.5C15.9 8.5 19 10 19 12H5Z" fill="#B82925"/>
+        <rect x="4" y="12.5" width="16" height="7.5" rx="1" fill="currentColor"/>
+        <path d="M10 20V15.5C10 14.4 10.9 13.5 12 13.5C13.1 13.5 14 14.4 14 15.5V20H10Z" fill="#FBF6EE"/>
+        <rect x="2.5" y="20" width="19" height="2" rx="0.5" fill="#6F3E22"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-compact" href="#home" aria-label="চায়ের ধাবা শ্যামনগর — হোম">
+        <svg class="brand-compact__svg" viewBox="0 0 220 48" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="24" r="21" fill="#B82925"/>
+          <text x="24" y="22" text-anchor="middle" fill="#FFFFFF" font-family="'Baloo Da 2', 'Hind Siliguri', sans-serif" font-size="10.5" font-weight="700">চায়ের</text>
+          <text x="24" y="34" text-anchor="middle" fill="#FFFFFF" font-family="'Baloo Da 2', 'Hind Siliguri', sans-serif" font-size="10.5" font-weight="700">ধাবা</text>
+          <path d="M52 21H68L65.5 39C65.3 40.5 64 41.5 62.5 41.5H57.5C56 41.5 54.7 40.5 54.5 39L52 21Z" fill="#6F3E22"/>
+          <ellipse cx="60" cy="21" rx="8.5" ry="2.5" fill="#9A5B36"/>
+          <path d="M57 16C55.5 13 58 10 56.5 7" stroke="#8F1D1A" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <path d="M62.5 16C61 13 63.5 10 62 7" stroke="#8F1D1A" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          <text x="77" y="23" fill="#24140E" font-family="'Baloo Da 2', 'Hind Siliguri', sans-serif" font-size="15.5" font-weight="700">চায়ের ধাবা</text>
+          <text x="77" y="39" fill="#6F3E22" font-family="'Hind Siliguri', sans-serif" font-size="11" font-weight="600">শ্যামনগর</text>
+        </svg>
+      </a>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-drawer" aria-label="নেভিগেশন মেনু খুলুন">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>মেনু</span>
+      </button>
+
+      <nav id="nav-drawer" class="site-nav" aria-label="প্রধান নেভিগেশন">
+        <a class="nav-link" href="#home">হোম</a>
+        <a class="nav-link" href="#menu">মেনু</a>
+        <a class="nav-link" href="#packages">পিকনিক প্যাকেজ</a>
+        <a class="nav-link" href="#gallery">গ্যালারি</a>
+        <a class="nav-link" href="#about">আমাদের সম্পর্কে</a>
+        <a class="nav-link" href="#contact">যোগাযোগ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. HERO -->
+    <section id="home" class="hero" aria-labelledby="home-title">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badges">
+            <span class="hero-pill hero-pill--demo">ডেমো প্রিভিউ</span>
+            <span class="hero-pill">প্রতিদিন সকাল ১০:০০ – রাত ১০:৪৫</span>
+            <span class="hero-pill">₹১ – ₹২০০ জনপ্রতি</span>
+            <span class="hero-rating-wrap">
+              <span class="hero-pill">৪.২★ (৫৮৫+ রিভিউ)</span>
+              <span class="hero-rating-caption"><span lang="en">Google</span> রেটিং (ক্লায়েন্ট প্রদত্ত তথ্য)</span>
+            </span>
+          </div>
+
+          <!-- Full Stacked SVG Brand Logo (red circle, white title, kulhad beside, white tagline below) -->
+          <svg class="hero-emblem" viewBox="0 0 360 156" role="img" aria-labelledby="hero-emblem-title">
+            <title id="hero-emblem-title">চায়ের ধাবা শ্যামনগর লোগো</title>
+            <circle cx="96" cy="58" r="50" fill="#B82925" stroke="#F0B43C" stroke-width="2.5"/>
+            <text x="96" y="54" text-anchor="middle" fill="#FFFFFF" font-family="'Baloo Da 2', 'Hind Siliguri', sans-serif" font-size="20" font-weight="700">চায়ের</text>
+            <text x="96" y="77" text-anchor="middle" fill="#FFFFFF" font-family="'Baloo Da 2', 'Hind Siliguri', sans-serif" font-size="20" font-weight="700">ধাবা</text>
+
+            <!-- Steaming Clay Kulhad beside red circle -->
+            <g transform="translate(166, 12)">
+              <path class="steam-wisp" d="M26 24C21 15 31 9 25 1" stroke="#F0B43C" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path class="steam-wisp steam-wisp--delay" d="M40 24C35 15 45 9 39 1" stroke="#FBF6EE" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <path class="steam-wisp" d="M54 25C50 17 58 11 53 3" stroke="#F0B43C" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+              <path d="M16 36H64L57 86C56.4 90 53 93 49 93H31C27 93 23.6 90 23 86L16 36Z" fill="#6F3E22" stroke="#F0B43C" stroke-width="2"/>
+              <ellipse cx="40" cy="36" rx="24.5" ry="6" fill="#9E5B34" stroke="#F0B43C" stroke-width="1.5"/>
+              <ellipse cx="40" cy="36.5" rx="18" ry="3.6" fill="#D58D4C"/>
+              <path d="M21 56C33 60 47 60 59 56" stroke="#9E5B34" stroke-width="2" fill="none"/>
+              <path d="M23 71C34 74 46 74 57 71" stroke="#9E5B34" stroke-width="2" fill="none"/>
+            </g>
+
+            <text x="180" y="138" text-anchor="middle" fill="#FFFFFF" font-family="'Baloo Da 2', 'Hind Siliguri', sans-serif" font-size="18.5" font-weight="600">প্রত্যেক চুমুকে ইন্সপিরেশন</text>
+          </svg>
+
+          <h1 id="home-title">চায়ের ধাবা শ্যামনগর</h1>
+          <p class="hero-tagline">প্রত্যেক চুমুকে ইন্সপিরেশন</p>
+          <p class="hero-sub">
+            কল্যাণী এক্সপ্রেসওয়ের পাশে খোলামেলা বাগান, বাঁশের ট্রি-হাউস স্টাইল বসার জায়গা, সন্ধ্যায় রঙিন ছাতা ও টুনি লাইট আর গরম কুলহাদ চা — আড্ডা, পারিবারিক সন্ধ্যা ও ১০০–৩০০ জনের পিকনিকের আদর্শ ঠিকানা।
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="https://wa.me/916289631525?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20%E0%A6%9A%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B0%20%E0%A6%A7%E0%A6%BE%E0%A6%AC%E0%A6%BE%20%E0%A6%B6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%AC%E0%A7%81%E0%A6%95%E0%A6%BF%E0%A6%82%20%E0%A6%AC%E0%A6%BE%20%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer">
+              <span lang="en">WhatsApp</span>-এ বুকিং<span class="sr-only"> (নতুন ট্যাবে খোলে)</span>
+            </a>
+            <a class="btn btn--outline-light" href="#menu">মেনু দেখুন</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <svg class="hero-scene-svg" viewBox="0 0 380 300" aria-hidden="true">
+            <!-- Evening sky & horizon -->
+            <rect x="0" y="0" width="380" height="300" rx="14" fill="#24140E"/>
+            <circle cx="190" cy="145" r="95" fill="#4A1A15" opacity="0.65"/>
+
+            <!-- String light canopy -->
+            <path d="M18 32 Q105 74 190 38 Q275 74 362 32" stroke="#DECBB4" stroke-width="2" fill="none"/>
+            <circle class="string-bulb" cx="55" cy="48" r="6" fill="#F0B43C"/>
+            <circle class="string-bulb string-bulb--alt" cx="105" cy="56" r="7" fill="#F0B43C"/>
+            <circle class="string-bulb" cx="155" cy="46" r="6" fill="#F0B43C"/>
+            <circle class="string-bulb string-bulb--alt" cx="225" cy="46" r="6" fill="#F0B43C"/>
+            <circle class="string-bulb" cx="275" cy="56" r="7" fill="#F0B43C"/>
+            <circle class="string-bulb string-bulb--alt" cx="325" cy="48" r="6" fill="#F0B43C"/>
+
+            <!-- Colorful dhaba umbrella silhouette -->
+            <path d="M35 190 Q80 140 125 190 Z" fill="#B82925"/>
+            <path d="M62 190 Q80 148 98 190 Z" fill="#F0B43C"/>
+            <line x1="80" y1="190" x2="80" y2="256" stroke="#DECBB4" stroke-width="3"/>
+
+            <!-- Bamboo treehouse silhouette -->
+            <g transform="translate(248, 128)">
+              <polygon points="45,0 0,34 90,34" fill="#6F3E22" stroke="#F0B43C" stroke-width="1.5"/>
+              <rect x="12" y="34" width="66" height="36" fill="#4B2514" stroke="#DECBB4" stroke-width="1.5"/>
+              <line x1="18" y1="70" x2="14" y2="128" stroke="#9E5B34" stroke-width="4"/>
+              <line x1="72" y1="70" x2="76" y2="128" stroke="#9E5B34" stroke-width="4"/>
+            </g>
+
+            <!-- Wooden table & hero steaming kulhad -->
+            <rect x="24" y="254" width="332" height="16" rx="6" fill="#6F3E22"/>
+            <g transform="translate(138, 118)">
+              <path class="steam-wisp" d="M32 32C25 20 39 11 31 0" stroke="#F0B43C" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              <path class="steam-wisp steam-wisp--delay" d="M52 30C45 18 59 9 51 0" stroke="#FBF6EE" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path class="steam-wisp" d="M72 34C66 22 78 13 71 2" stroke="#F0B43C" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+              <path d="M18 48H86L76 126C75 132 70 136 64 136H40C34 136 29 132 28 126L18 48Z" fill="#8D4E2A" stroke="#F0B43C" stroke-width="2"/>
+              <ellipse cx="52" cy="48" rx="34.5" ry="8" fill="#B66B3F" stroke="#F0B43C" stroke-width="1.5"/>
+              <ellipse cx="52" cy="48.5" rx="25" ry="4.5" fill="#DDA05E"/>
+              <path d="M25 80C42 86 62 86 79 80" stroke="#6F3E22" stroke-width="2.5" fill="none"/>
+              <path d="M28 104C44 109 60 109 76 104" stroke="#6F3E22" stroke-width="2.5" fill="none"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FILTERABLE MENU -->
+    <!-- Maintenance note: All menu inquiry links use primary WhatsApp number 916289631525 (062896 31525) so links work without JS. -->
+    <section id="menu" class="section" aria-labelledby="menu-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">সম্পূর্ণ মেনু</span>
+          <h2 id="menu-title">আমাদের ৮০টি চা, পানীয় ও স্ন্যাক্স</h2>
+          <p class="section-lead">
+            বিভাগ বেছে নিয়ে পছন্দের পদ দেখুন। নির্ধারিত মূল্য ব্যতীত প্রতিটি পদের বর্তমান দাম জানতে সরাসরি <span lang="en">WhatsApp</span>-এ যোগাযোগ করুন।
+          </p>
+        </div>
+
+        <div class="menu-tabs" aria-label="মেনু বিভাগসমূহ">
+          <button type="button" class="menu-tab" id="tab-dudh-cha" data-panel="panel-dudh-cha">স্পেশাল দুধ চা (১৩)</button>
+          <button type="button" class="menu-tab" id="tab-darjeeling" data-panel="panel-darjeeling">দার্জিলিং ও হার্বাল ব্ল্যাক টি (১১)</button>
+          <button type="button" class="menu-tab" id="tab-mocktail" data-panel="panel-mocktail">আইস টি, মকটেল ও লস্যি (১৬)</button>
+          <button type="button" class="menu-tab" id="tab-milkshake" data-panel="panel-milkshake">মিল্কশেক ও আইসক্রিম (৮)</button>
+          <button type="button" class="menu-tab" id="tab-nonveg" data-panel="panel-nonveg">নন-ভেজ স্ন্যাক্স (২০)</button>
+          <button type="button" class="menu-tab" id="tab-veg" data-panel="panel-veg">ভেজ স্ন্যাক্স (১১)</button>
+          <button type="button" class="menu-tab" id="tab-combo" data-panel="panel-combo">স্পেশাল কম্বো (১)</button>
+        </div>
+
+        <!-- Category 1: স্পেশাল দুধ চা (13) -->
+        <div id="panel-dudh-cha" class="menu-panel" data-tab="tab-dudh-cha">
+          <h3 class="menu-panel__title">স্পেশাল দুধ চা (১৩টি পদ)</h3>
+          <ul class="menu-grid">
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Adda Chaa</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Adda%20Chaa%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Adda Chaa — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Special Hot Milk Tea</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Special%20Hot%20Milk%20Tea%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Special Hot Milk Tea — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Special Hot Milk Tea Large</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Special%20Hot%20Milk%20Tea%20Large%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Special Hot Milk Tea Large — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Masala Milk Chaa</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Masala%20Milk%20Chaa%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Masala Milk Chaa — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Elaichi Chaa</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Elaichi%20Chaa%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Elaichi Chaa — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Keshor Chaa</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Keshor%20Chaa%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Keshor Chaa — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Cream Malai Chaa</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Cream%20Malai%20Chaa%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Cream Malai Chaa — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Butter Chaa</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Butter%20Chaa%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Butter Chaa — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Caramel Chaa</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Caramel%20Chaa%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Caramel Chaa — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Hazelnut Chaa</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Hazelnut%20Chaa%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Hazelnut Chaa — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Strawberry Chaa</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Strawberry%20Chaa%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Strawberry Chaa — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Mango Chaa</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Mango%20Chaa%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Mango Chaa — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Kulhad Chaa</span> (কুলহাদ চা)</span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Kulhad%20Chaa%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Kulhad Chaa (কুলহাদ চা) — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+          </ul>
+        </div>
+
+        <!-- Category 2: দার্জিলিং ও হার্বাল ব্ল্যাক টি (11) -->
+        <div id="panel-darjeeling" class="menu-panel" data-tab="tab-darjeeling">
+          <h3 class="menu-panel__title">দার্জিলিং ও হার্বাল ব্ল্যাক টি (১১টি পদ)</h3>
+          <ul class="menu-grid">
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Adda Diye Liquer Chaa</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Adda%20Diye%20Liquer%20Chaa%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Adda Diye Liquer Chaa — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Premium Darjeeling Black Tea</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Premium%20Darjeeling%20Black%20Tea%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Premium Darjeeling Black Tea — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Premium Darjeeling Tea 2nd Flush</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Premium%20Darjeeling%20Tea%202nd%20Flush%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Premium Darjeeling Tea 2nd Flush — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Darjeeling Black Tea With Honey</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Darjeeling%20Black%20Tea%20With%20Honey%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Darjeeling Black Tea With Honey — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Honey Lemon Black Tea</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Honey%20Lemon%20Black%20Tea%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Honey Lemon Black Tea — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Darjeeling Green Tea</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Darjeeling%20Green%20Tea%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Darjeeling Green Tea — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Premium Darjeeling Green Tea</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Premium%20Darjeeling%20Green%20Tea%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Premium Darjeeling Green Tea — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Green Tea With Honey</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Green%20Tea%20With%20Honey%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Green Tea With Honey — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Honey Lemon Green Tea</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Honey%20Lemon%20Green%20Tea%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Honey Lemon Green Tea — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Premium Cinnamon Flavour Earl Grey Tea</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Premium%20Cinnamon%20Flavour%20Earl%20Grey%20Tea%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Premium Cinnamon Flavour Earl Grey Tea — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Oporajita Fuler Organic Blue Herbal Tea</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Oporajita%20Fuler%20Organic%20Blue%20Herbal%20Tea%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Oporajita Fuler Organic Blue Herbal Tea — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+          </ul>
+        </div>
+
+        <!-- Category 3: আইস টি, মকটেল ও লস্যি (16) -->
+        <div id="panel-mocktail" class="menu-panel" data-tab="tab-mocktail">
+          <h3 class="menu-panel__title">আইস টি, মকটেল ও লস্যি (১৬টি পদ)</h3>
+          <ul class="menu-grid">
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Fresh Lime Soda</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Fresh%20Lime%20Soda%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Fresh Lime Soda — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Lemon Ice Tea</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Lemon%20Ice%20Tea%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Lemon Ice Tea — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Strawberry Ice Tea</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Strawberry%20Ice%20Tea%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Strawberry Ice Tea — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Raw Mango's Aampanna</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Raw%20Mango%27s%20Aampanna%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Raw Mango's Aampanna — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Cool Mint Refreshing Mocktail</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Cool%20Mint%20Refreshing%20Mocktail%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Cool Mint Refreshing Mocktail — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Green Apple Mocktail</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Green%20Apple%20Mocktail%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Green Apple Mocktail — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Sky Blue Mocktail</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Sky%20Blue%20Mocktail%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Sky Blue Mocktail — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Watermelon Mocktail</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Watermelon%20Mocktail%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Watermelon Mocktail — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Pineapple Mocktail</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Pineapple%20Mocktail%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Pineapple Mocktail — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Pink Lady Strawberry Mocktail</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Pink%20Lady%20Strawberry%20Mocktail%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Pink Lady Strawberry Mocktail — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Special Lassi</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Special%20Lassi%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Special Lassi — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Badam Lassi</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Badam%20Lassi%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Badam Lassi — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Keshar Badam Lassi</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Keshar%20Badam%20Lassi%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Keshar Badam Lassi — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Mango Lassi</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Mango%20Lassi%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Mango Lassi — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Strawberry Lassi</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Strawberry%20Lassi%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Strawberry Lassi — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Lassi With Ice Cream</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Lassi%20With%20Ice%20Cream%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Lassi With Ice Cream — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+          </ul>
+        </div>
+
+        <!-- Category 4: মিল্কশেক ও আইসক্রিম (8) -->
+        <div id="panel-milkshake" class="menu-panel" data-tab="tab-milkshake">
+          <h3 class="menu-panel__title">মিল্কশেক ও আইসক্রিম (৮টি পদ)</h3>
+          <ul class="menu-grid">
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Caramel Cold Coffee</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Caramel%20Cold%20Coffee%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Caramel Cold Coffee — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Special KitKat Chocolate Milkshake with Ice Cream</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Special%20KitKat%20Chocolate%20Milkshake%20with%20Ice%20Cream%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Special KitKat Chocolate Milkshake with Ice Cream — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Strawberry Milkshake With Ice Cream</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Strawberry%20Milkshake%20With%20Ice%20Cream%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Strawberry Milkshake With Ice Cream — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Mango Milkshake With Ice Cream</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Mango%20Milkshake%20With%20Ice%20Cream%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Mango Milkshake With Ice Cream — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Ice Cream Based Mango Milk Shake</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Ice%20Cream%20Based%20Mango%20Milk%20Shake%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Ice Cream Based Mango Milk Shake — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Ice Cream Based Strawberry Milk Shake</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Ice%20Cream%20Based%20Strawberry%20Milk%20Shake%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Ice Cream Based Strawberry Milk Shake — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Special Faluda</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Special%20Faluda%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Special Faluda — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Ice Cream Scoops (Vanilla, Chocolate, Mango, Butterscotch, Tutti Frutti)</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Ice%20Cream%20Scoops%20%28Vanilla%2C%20Chocolate%2C%20Mango%2C%20Butterscotch%2C%20Tutti%20Frutti%29%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Ice Cream Scoops (Vanilla, Chocolate, Mango, Butterscotch, Tutti Frutti) — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+          </ul>
+        </div>
+
+        <!-- Category 5: নন-ভেজ স্ন্যাক্স (20) -->
+        <div id="panel-nonveg" class="menu-panel" data-tab="tab-nonveg">
+          <h3 class="menu-panel__title">নন-ভেজ স্ন্যাক্স (২০টি পদ)</h3>
+          <ul class="menu-grid">
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Special Chicken Chop</span></span><span class="menu-card__price">₹৩০</span></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Special Egg Devil</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Special%20Egg%20Devil%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Special Egg Devil — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Special Mutton Chop</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Special%20Mutton%20Chop%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Special Mutton Chop — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Special Lote Macher Chop</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Special%20Lote%20Macher%20Chop%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Special Lote Macher Chop — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Special Mixed Chop</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Special%20Mixed%20Chop%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Special Mixed Chop — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Chicken Pokora (Special)</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Chicken%20Pokora%20%28Special%29%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Chicken Pokora (Special) — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Chicken Popcorn (10 pcs)</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Chicken%20Popcorn%20%2810%20pcs%29%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Chicken Popcorn (10 pcs) — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Chicken Lollypop</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Chicken%20Lollypop%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Chicken Lollypop — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Chicken Leg Fry (1 pc)</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Chicken%20Leg%20Fry%20%281%20pc%29%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Chicken Leg Fry (1 pc) — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Chicken Cutlet</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Chicken%20Cutlet%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Chicken Cutlet — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Chicken Kabul Roll</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Chicken%20Kabul%20Roll%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Chicken Kabul Roll — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Chicken Spring Roll</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Chicken%20Spring%20Roll%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Chicken Spring Roll — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Special Chicken Finger (5 pcs)</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Special%20Chicken%20Finger%20%285%20pcs%29%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Special Chicken Finger (5 pcs) — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Chicken Momo Steam</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Chicken%20Momo%20Steam%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Chicken Momo Steam — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Chicken Momo Fry</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Chicken%20Momo%20Fry%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Chicken Momo Fry — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Pan Fried Chicken Momo</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Pan%20Fried%20Chicken%20Momo%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Pan Fried Chicken Momo — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Special Vetki Fish Fry</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Special%20Vetki%20Fish%20Fry%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Special Vetki Fish Fry — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Fish Fry (Bhola Vetki)</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Fish%20Fry%20%28Bhola%20Vetki%29%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Fish Fry (Bhola Vetki) — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Special Vetki Fish Finger (5 pcs)</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Special%20Vetki%20Fish%20Finger%20%285%20pcs%29%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Special Vetki Fish Finger (5 pcs) — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Fish Finger (Bhola Vetki, 5 pcs)</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Fish%20Finger%20%28Bhola%20Vetki%2C%205%20pcs%29%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Fish Finger (Bhola Vetki, 5 pcs) — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+          </ul>
+        </div>
+
+        <!-- Category 6: ভেজ স্ন্যাক্স (11) -->
+        <div id="panel-veg" class="menu-panel" data-tab="tab-veg">
+          <h3 class="menu-panel__title">ভেজ স্ন্যাক্স (১১টি পদ)</h3>
+          <ul class="menu-grid">
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Zambo Singara</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Zambo%20Singara%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Zambo Singara — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Special Vegetable Chop</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Special%20Vegetable%20Chop%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Special Vegetable Chop — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Special Mochar Chop</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Special%20Mochar%20Chop%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Special Mochar Chop — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">French Fry</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=French%20Fry%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="French Fry — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Potato Tikki Fry / Potato Finger (5 pcs)</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Potato%20Tikki%20Fry%20%2F%20Potato%20Finger%20%285%20pcs%29%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Potato Tikki Fry / Potato Finger (5 pcs) — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Vegetable Finger (5 pcs)</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Vegetable%20Finger%20%285%20pcs%29%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Vegetable Finger (5 pcs) — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Vegetable Spring Roll</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Vegetable%20Spring%20Roll%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Vegetable Spring Roll — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Paneer Pakora (5 pcs)</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Paneer%20Pakora%20%285%20pcs%29%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Paneer Pakora (5 pcs) — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Paneer Pasinda</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Paneer%20Pasinda%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Paneer Pasinda — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Paneer Kabul Roll</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Paneer%20Kabul%20Roll%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Paneer Kabul Roll — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Paneer Sandwich (Fry)</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Paneer%20Sandwich%20%28Fry%29%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Paneer Sandwich (Fry) — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+          </ul>
+        </div>
+
+        <!-- Category 7: স্পেশাল কম্বো (1) -->
+        <div id="panel-combo" class="menu-panel" data-tab="tab-combo">
+          <h3 class="menu-panel__title">স্পেশাল কম্বো (১টি পদ)</h3>
+          <ul class="menu-grid">
+            <li class="menu-card"><span class="menu-card__name"><span lang="en">Special Darjeeling Liquer Chaa + Special Vetki Fish Fry Combo</span></span><a class="menu-card__wa" href="https://wa.me/916289631525?text=Special%20Darjeeling%20Liquer%20Chaa%20%2B%20Special%20Vetki%20Fish%20Fry%20Combo%20-%20%E0%A6%A6%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" rel="noopener noreferrer" aria-label="Special Darjeeling Liquer Chaa + Special Vetki Fish Fry Combo — দাম জানতে WhatsApp করুন (নতুন ট্যাবে খোলে)">দাম জানতে <span lang="en">WhatsApp</span> করুন</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PICNIC & EVENT PACKAGES -->
+    <section id="packages" class="section section--alt" aria-labelledby="packages-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">পিকনিক ও ইভেন্ট</span>
+          <h2 id="packages-title">পিকনিক ও অনুষ্ঠান প্যাকেজ</h2>
+          <p class="section-lead">
+            পরিবার, বন্ধু বা অফিস দলের বড় অনুষ্ঠানের জন্য সম্পূর্ণ ইন-হাউস ব্যবস্থা।
+          </p>
+        </div>
+
+        <div class="package-banner">
+          <div class="package-banner__item">
+            <span class="package-banner__label">ধারণক্ষমতা</span>
+            <strong>১০০–৩০০ জন</strong>
+          </div>
+          <div class="package-banner__item">
+            <span class="package-banner__label">উপলক্ষ</span>
+            <span>জন্মদিন, অন্নপ্রাশন, অ্যানিভার্সারি, আইবুড়ো ভাত, কর্পোরেট মিটিং, পিকনিক</span>
+          </div>
+          <div class="package-banner__item">
+            <span class="package-banner__label">প্যাকেজে অন্তর্ভুক্ত</span>
+            <span>মাইক ও সাউন্ড সিস্টেম, বাচ্চাদের পার্ক, ইন-হাউস ক্যাটারিং</span>
+          </div>
+        </div>
+
+        <div class="packages-grid">
+          <!-- Chicken Package -->
+          <article class="package-card">
+            <div>
+              <h3>চিকেন প্যাকেজ</h3>
+              <span class="package-card__price">₹৭০০/জন</span>
+              <ul class="package-list">
+                <li><strong>ব্রেকফাস্ট:</strong> কাজুবাদামের কচুরি + কাশ্মীরি আলুর দম + নলেন গুড়ের সন্দেশ + চা/কফি</li>
+                <li><strong>স্ন্যাক্স:</strong> গরম চিকেন পকোড়া ও ভেজ পকোড়া (২০০ গ্রাম)</li>
+                <li><strong>লাঞ্চ:</strong> বাসমতী রাইস, মুগ ডাল, বেগুনি, আলু ভাজা, ফুলকপির রোস্ট, চিকেন কষা, চাটনি, পাঁপড়, নলেন গুড়ের রসগোল্লা</li>
+                <li><strong>সন্ধ্যা:</strong> স্পেশাল দুধ চা বা স্পেশাল কফি</li>
+              </ul>
+            </div>
+            <a class="btn btn--primary" href="https://wa.me/916289631525?text=%E0%A6%9A%E0%A6%BF%E0%A6%95%E0%A7%87%E0%A6%A8%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A7%87%E0%A6%9C%20%28%E2%82%B9%E0%A7%AD%E0%A7%A6%E0%A7%A6%2F%E0%A6%9C%E0%A6%A8%29%20%E0%A6%AC%E0%A7%81%E0%A6%95%E0%A6%BF%E0%A6%82%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer"><span lang="en">WhatsApp</span>-এ বুকিং<span class="sr-only"> (নতুন ট্যাবে খোলে)</span></a>
+          </article>
+
+          <!-- Mutton Package -->
+          <article class="package-card">
+            <div>
+              <h3>মাটন প্যাকেজ</h3>
+              <span class="package-card__price">₹৮০০/জন</span>
+              <p class="package-card__note">একই মেনু, চিকেন কষার বদলে মাটন কষা।</p>
+              <ul class="package-list">
+                <li><strong>ব্রেকফাস্ট:</strong> কাজুবাদামের কচুরি + কাশ্মীরি আলুর দম + নলেন গুড়ের সন্দেশ + চা/কফি</li>
+                <li><strong>স্ন্যাক্স:</strong> গরম চিকেন পকোড়া ও ভেজ পকোড়া (২০০ গ্রাম)</li>
+                <li><strong>লাঞ্চ:</strong> বাসমতী রাইস, মুগ ডাল, বেগুনি, আলু ভাজা, ফুলকপির রোস্ট, মাটন কষা, চাটনি, পাঁপড়, নলেন গুড়ের রসগোল্লা</li>
+                <li><strong>সন্ধ্যা:</strong> স্পেশাল দুধ চা বা স্পেশাল কফি</li>
+              </ul>
+            </div>
+            <a class="btn btn--primary" href="https://wa.me/916289631525?text=%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%A8%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A7%87%E0%A6%9C%20%28%E2%82%B9%E0%A7%AE%E0%A7%A6%E0%A7%A6%2F%E0%A6%9C%E0%A6%A8%29%20%E0%A6%AC%E0%A7%81%E0%A6%95%E0%A6%BF%E0%A6%82%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer"><span lang="en">WhatsApp</span>-এ বুকিং<span class="sr-only"> (নতুন ট্যাবে খোলে)</span></a>
+          </article>
+
+          <!-- Royal Mutton + Fish Package -->
+          <article class="package-card">
+            <div>
+              <h3>রয়্যাল মাটন + ফিশ প্যাকেজ</h3>
+              <span class="package-card__price">₹৮৫০/জন</span>
+              <p class="package-card__note">একই মেনু, ফিশ ও মাটন দুটোই।</p>
+              <ul class="package-list">
+                <li><strong>ব্রেকফাস্ট:</strong> কাজুবাদামের কচুরি + কাশ্মীরি আলুর দম + নলেন গুড়ের সন্দেশ + চা/কফি</li>
+                <li><strong>স্ন্যাক্স:</strong> গরম চিকেন পকোড়া ও ভেজ পকোড়া (২০০ গ্রাম)</li>
+                <li><strong>লাঞ্চ:</strong> বাসমতী রাইস, মুগ ডাল, বেগুনি, আলু ভাজা, ফুলকপির রোস্ট, ফিশ ও মাটন দুটোই, চাটনি, পাঁপড়, নলেন গুড়ের রসগোল্লা</li>
+                <li><strong>সন্ধ্যা:</strong> স্পেশাল দুধ চা বা স্পেশাল কফি</li>
+              </ul>
+            </div>
+            <a class="btn btn--primary" href="https://wa.me/916289631525?text=%E0%A6%B0%E0%A6%AF%E0%A6%BC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%20%E0%A6%AE%E0%A6%BE%E0%A6%9F%E0%A6%A8%20%2B%20%E0%A6%AB%E0%A6%BF%E0%A6%B6%20%E0%A6%AA%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A7%87%E0%A6%9C%20%28%E2%82%B9%E0%A7%AE%E0%A7%AB%E0%A7%A6%2F%E0%A6%9C%E0%A6%A8%29%20%E0%A6%AC%E0%A7%81%E0%A6%95%E0%A6%BF%E0%A6%82%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer"><span lang="en">WhatsApp</span>-এ বুকিং<span class="sr-only"> (নতুন ট্যাবে খোলে)</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GALLERY (4 REAL SLOT PHOTOS + 8 GALLERY PHOTOS + 4 PENDING PLACEHOLDERS) -->
+    <section id="gallery" class="section" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">গ্যালারি</span>
+          <h2 id="gallery-title">চায়ের ধাবা শ্যামনগরের পরিবেশ</h2>
+          <p class="section-lead">
+            মালিকের অনুমোদিত ১২টি আসল ছবি এখানে যুক্ত করা হয়েছে। বাকি ৪টি নির্ধারিত স্লটের জন্য ছবি পাওয়ার পর সেগুলো আপডেট করা হবে।
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <!-- photo-slot: evening-lights | photo-02.jpg -->
+          <figure class="gallery-card" data-photo-slot="evening-lights">
+            <img class="gallery-photo" src="assets/photos/photo-02.jpg" alt="সন্ধ্যায় রঙিন আলো, বাগান ও খোলা বসার জায়গাসহ চায়ের ধাবা" width="260" height="260" loading="lazy" decoding="async">
+            <figcaption>সন্ধ্যার আলোকসজ্জা ও বাগানে বসার পরিবেশ</figcaption>
+          </figure>
+
+          <!-- photo-slot: treehouse-seating | photo-08.jpg -->
+          <figure class="gallery-card" data-photo-slot="treehouse-seating">
+            <img class="gallery-photo" src="assets/photos/photo-08.jpg" alt="রঙিন বাঁশের রেলিং ও টেরাকোটা ঘণ্টা সাজানো ওপরের তলার ঢাকা বারান্দা থেকে রাতের বাগানের দৃশ্য" width="260" height="260" loading="lazy" decoding="async">
+            <figcaption>ওপরের তলার বাঁশের বারান্দা ও রাতের বাগান</figcaption>
+          </figure>
+
+          <!-- photo-slot: kids-park | photo-11.webp -->
+          <figure class="gallery-card" data-photo-slot="kids-park">
+            <img class="gallery-photo" src="assets/photos/photo-11.webp" alt="বাগানের ভেতর শিশুদের খেলার রঙিন ট্র্যাম্পোলিন ও বসার ছাতা" width="260" height="260" loading="lazy" decoding="async">
+            <figcaption>ছোটদের খেলার জায়গা — ট্র্যাম্পোলিন ও বাগানের পরিবেশ</figcaption>
+          </figure>
+
+          <!-- photo-slot: event-setup | photo-04.jpg -->
+          <figure class="gallery-card" data-photo-slot="event-setup">
+            <img class="gallery-photo" src="assets/photos/photo-04.jpg" alt="সন্ধ্যায় ম্যারুন কাপড়ে সাজানো টেবিল-চেয়ার, বেলুন ও মঞ্চসহ অনুষ্ঠানের আয়োজন" width="260" height="260" loading="lazy" decoding="async">
+            <figcaption>রঙিন বেলুন ও মঞ্চসহ অনুষ্ঠানের সাজানো আসর</figcaption>
+          </figure>
+
+          <!-- gallery photo 1: photo-05.jpg -->
+          <figure class="gallery-card">
+            <img class="gallery-photo" src="assets/photos/photo-05.jpg" alt="রাতের উষ্ণ আলোয় সাজানো দোতলা বাঁশের মাচা ও বসার জায়গা" width="260" height="260" loading="lazy" decoding="async">
+            <figcaption>আলোকিত দোতলা বাঁশের মাচায় বসার ব্যবস্থা</figcaption>
+          </figure>
+
+          <!-- gallery photo 2: photo-13.webp -->
+          <figure class="gallery-card">
+            <img class="gallery-photo" src="assets/photos/photo-13.webp" alt="সন্ধ্যায় আলোয় সাজানো দোতলা বসার জায়গা ও আলোকিত গাছ" width="260" height="260" loading="lazy" decoding="async">
+            <figcaption>সন্ধ্যার আলোকসজ্জা ও দোতলা বসার পরিবেশ</figcaption>
+          </figure>
+
+          <!-- gallery photo 3: photo-09.webp -->
+          <figure class="gallery-card">
+            <img class="gallery-photo" src="assets/photos/photo-09.webp" alt="সবুজ গাছপালার মাঝে রঙিন জালি-রেলিং দেওয়া দোতলা ঢাকা বসার জায়গা" width="260" height="260" loading="lazy" decoding="async">
+            <figcaption>বাগানের মাঝে দোতলা রঙিন বসার জায়গা</figcaption>
+          </figure>
+
+          <!-- gallery photo 4: photo-03.jpg -->
+          <figure class="gallery-card">
+            <img class="gallery-photo" src="assets/photos/photo-03.jpg" alt="রাতের আলোয় গাছের ডালপালার ওপর থেকে দেখা বাগানের ছাতা ও টেবিলের দৃশ্য" width="260" height="260" loading="lazy" decoding="async">
+            <figcaption>রাতের রঙিন আলোয় খোলা আড্ডার কোণ</figcaption>
+          </figure>
+
+          <!-- gallery photo 5: photo-10.webp -->
+          <figure class="gallery-card">
+            <img class="gallery-photo" src="assets/photos/photo-10.webp" alt="টাইলস বাঁধানো বাগানে শিশুদের নীল-কমলা-সবুজ স্লিপ ও পেছনে গাছপালা" width="260" height="260" loading="lazy" decoding="async">
+            <figcaption>বাচ্চাদের খেলার পার্কে রঙিন স্লিপ</figcaption>
+          </figure>
+
+          <!-- gallery photo 6: photo-12.webp -->
+          <figure class="gallery-card">
+            <img class="gallery-photo" src="assets/photos/photo-12.webp" alt="বাগানে শিশুদের দোলনা, ঘূর্ণি আসন ও দোতলা বসার ছাউনি" width="260" height="260" loading="lazy" decoding="async">
+            <figcaption>শিশুদের দোলনা ও খেলার পার্ক</figcaption>
+          </figure>
+
+          <!-- gallery photo 7: photo-07.webp -->
+          <figure class="gallery-card">
+            <img class="gallery-photo" src="assets/photos/photo-07.webp" alt="শিশুদের খেলার জায়গার তিনটি ছবির কোলাজ—দোলনা, মেরি-গো-রাউন্ড ও ট্র্যাম্পোলিন" width="260" height="260" loading="lazy" decoding="async">
+            <figcaption>বাচ্চাদের খেলার পার্ক—দোলনা ও ট্র্যাম্পোলিন</figcaption>
+          </figure>
+
+          <!-- gallery photo 8: photo-01.webp -->
+          <figure class="gallery-card">
+            <img class="gallery-photo" src="assets/photos/photo-01.webp" alt="দিনের আলোয় গাছপালা ঘেরা ও বৃষ্টির ভেজা ইটের চত্বর" width="260" height="260" loading="lazy" decoding="async">
+            <figcaption>সবুজ গাছপালা ও খোলা ইটের চত্বর</figcaption>
+          </figure>
+
+          <!-- photo-slot: hero-ambience | pending client photo -->
+          <figure class="gallery-card" data-photo-slot="hero-ambience">
+            <div class="gallery-slot gallery-slot--ambience">
+              <svg class="gallery-slot__svg" viewBox="0 0 120 90" aria-hidden="true">
+                <circle cx="28" cy="48" r="18" fill="#5D8753"/>
+                <circle cx="92" cy="46" r="18" fill="#4B7443"/>
+                <rect x="25" y="60" width="6" height="20" fill="#6F3E22"/>
+                <rect x="89" y="58" width="6" height="22" fill="#6F3E22"/>
+                <polygon points="60,18 32,44 88,44" fill="#B82925"/>
+                <rect x="38" y="44" width="44" height="34" fill="#F3E6D3"/>
+                <rect x="52" y="54" width="16" height="24" rx="2" fill="#6F3E22"/>
+              </svg>
+              <span class="gallery-slot__badge" lang="en">hero-ambience</span>
+              <span class="gallery-slot__title">খোলামেলা বাগান ও পরিবেশ</span>
+            </div>
+            <figcaption>ছবি শীঘ্রই যুক্ত হবে</figcaption>
+          </figure>
+
+          <!-- photo-slot: kulhad-tea | pending client photo -->
+          <figure class="gallery-card" data-photo-slot="kulhad-tea">
+            <div class="gallery-slot gallery-slot--kulhad">
+              <svg class="gallery-slot__svg" viewBox="0 0 120 90" aria-hidden="true">
+                <path class="steam-wisp" d="M50 24C46 16 54 10 50 3" stroke="#F0B43C" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <path class="steam-wisp steam-wisp--delay" d="M68 24C64 16 72 10 68 3" stroke="#FBF6EE" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                <path d="M36 32H84L77 76C76.5 79 73.5 81 70 81H50C46.5 81 43.5 79 43 76L36 32Z" fill="#9E5B34" stroke="#F0B43C" stroke-width="2"/>
+                <ellipse cx="60" cy="32" rx="24.5" ry="5.5" fill="#C67E4C"/>
+                <ellipse cx="60" cy="32.5" rx="17" ry="3.2" fill="#E3AD6B"/>
+              </svg>
+              <span class="gallery-slot__badge" lang="en">kulhad-tea</span>
+              <span class="gallery-slot__title">ধোঁয়া ওঠা কুলহাদ চা</span>
+            </div>
+            <figcaption>ছবি শীঘ্রই যুক্ত হবে</figcaption>
+          </figure>
+
+          <!-- photo-slot: food-spread | pending client photo -->
+          <figure class="gallery-card" data-photo-slot="food-spread">
+            <div class="gallery-slot gallery-slot--food">
+              <svg class="gallery-slot__svg" viewBox="0 0 120 90" aria-hidden="true">
+                <ellipse cx="60" cy="58" rx="40" ry="18" fill="#FBF6EE" stroke="#F0B43C" stroke-width="2"/>
+                <ellipse cx="46" cy="54" rx="11" ry="7" fill="#C67E4C"/>
+                <ellipse cx="72" cy="56" rx="12" ry="7" fill="#B82925"/>
+                <polygon points="58,42 50,58 66,58" fill="#F0B43C"/>
+              </svg>
+              <span class="gallery-slot__badge" lang="en">food-spread</span>
+              <span class="gallery-slot__title">গরম স্ন্যাক্স ও খাবার</span>
+            </div>
+            <figcaption>ছবি শীঘ্রই যুক্ত হবে</figcaption>
+          </figure>
+
+          <!-- photo-slot: exterior-parking | pending client photo -->
+          <figure class="gallery-card" data-photo-slot="exterior-parking">
+            <div class="gallery-slot gallery-slot--parking">
+              <svg class="gallery-slot__svg" viewBox="0 0 120 90" aria-hidden="true">
+                <rect x="20" y="20" width="24" height="24" rx="4" fill="#F0B43C"/>
+                <text x="32" y="38" text-anchor="middle" fill="#24140E" font-family="'Baloo Da 2', sans-serif" font-size="16" font-weight="700">P</text>
+                <rect x="44" y="48" width="54" height="18" rx="4" fill="#B82925"/>
+                <path d="M54 48L62 36H84L92 48Z" fill="#FBF6EE"/>
+                <circle cx="56" cy="68" r="7" fill="#24140E" stroke="#F0B43C" stroke-width="2"/>
+                <circle cx="86" cy="68" r="7" fill="#24140E" stroke="#F0B43C" stroke-width="2"/>
+              </svg>
+              <span class="gallery-slot__badge" lang="en">exterior-parking</span>
+              <span class="gallery-slot__title">প্রবেশদ্বার ও পার্কিং এলাকা</span>
+            </div>
+            <figcaption>ছবি শীঘ্রই যুক্ত হবে</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ABOUT, AMENITIES & DIRECTIONS -->
+    <section id="about" class="section section--alt" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">আমাদের সম্পর্কে</span>
+          <h2 id="about-title">সুবিধাসমূহ, যাতায়াত ও কাছাকাছি দর্শনীয় স্থান</h2>
+          <p class="section-lead">
+            কল্যাণী এক্সপ্রেসওয়ের পাশে প্রকৃতির সান্নিধ্যে তৈরি আমাদের চায়ের ধাবা শ্যামনগর — সবার জন্য আরামদায়ক বসার জায়গা, পরিবারবান্ধব পরিবেশ ও সহজ যোগাযোগ ব্যবস্থা।
+          </p>
+        </div>
+
+        <div class="amenities-grid">
+          <article class="amenity-card">
+            <svg class="amenity-card__icon" viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="24" cy="26" r="14" fill="#4B7443"/>
+              <circle cx="42" cy="28" r="12" fill="#5D8753"/>
+              <rect x="21" y="36" width="6" height="20" fill="#6F3E22"/>
+              <rect x="39" y="38" width="5" height="18" fill="#6F3E22"/>
+              <path d="M8 56H56" stroke="#B82925" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <h3>খোলামেলা বাগান</h3>
+            <p>কল্যাণী এক্সপ্রেসওয়ের পাশে খোলামেলা বাগান — মুক্ত বাতাসে আড্ডা ও বিশ্রামের পরিবেশ।</p>
+          </article>
+
+          <article class="amenity-card">
+            <svg class="amenity-card__icon" viewBox="0 0 64 64" aria-hidden="true">
+              <polygon points="32,6 10,24 54,24" fill="#6F3E22"/>
+              <rect x="16" y="24" width="32" height="16" fill="#9E5B34"/>
+              <line x1="20" y1="40" x2="14" y2="58" stroke="#6F3E22" stroke-width="4" stroke-linecap="round"/>
+              <line x1="44" y1="40" x2="50" y2="58" stroke="#6F3E22" stroke-width="4" stroke-linecap="round"/>
+              <line x1="28" y1="40" x2="36" y2="56" stroke="#B82925" stroke-width="2.5"/>
+            </svg>
+            <h3>বাঁশের ট্রি-হাউস স্টাইল বসার জায়গা</h3>
+            <p>বাঁশ ও প্রাকৃতিক সাজে তৈরি উঁচু ট্রি-হাউস স্টাইল বসার জায়গা।</p>
+          </article>
+
+          <article class="amenity-card">
+            <svg class="amenity-card__icon" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M6 14 Q32 28 58 14" stroke="#6F3E22" stroke-width="2" fill="none"/>
+              <circle cx="18" cy="19" r="3.5" fill="#F0B43C"/>
+              <circle cx="32" cy="21" r="4" fill="#F0B43C"/>
+              <circle cx="46" cy="19" r="3.5" fill="#F0B43C"/>
+              <path d="M12 46 Q32 24 52 46 Z" fill="#B82925"/>
+              <path d="M24 46 Q32 29 40 46 Z" fill="#F0B43C"/>
+              <line x1="32" y1="46" x2="32" y2="58" stroke="#6F3E22" stroke-width="3"/>
+            </svg>
+            <h3>সন্ধ্যায় রঙিন ছাতা ও টুনি লাইট</h3>
+            <p>সন্ধ্যার পর রঙিন ছাতা এবং উষ্ণ টুনি লাইটের মনোরম আলোকসজ্জা।</p>
+          </article>
+
+          <article class="amenity-card amenity-card--park amenity-card--wide">
+            <svg class="amenity-card__icon" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="6" y="52" width="52" height="6" rx="3" fill="#6F3E22"/>
+              <path d="M14 52L22 16L30 52" stroke="#B82925" stroke-width="3" fill="none"/>
+              <line x1="36" y1="52" x2="36" y2="24" stroke="#6F3E22" stroke-width="3"/>
+              <line x1="36" y1="24" x2="54" y2="52" stroke="#B82925" stroke-width="3.5"/>
+            </svg>
+            <h3>বাচ্চাদের খেলার পার্ক</h3>
+            <p>বাচ্চাদের খেলার পার্কে একসাথে চারটি আকর্ষণ:</p>
+            <ul class="park-items">
+              <li class="park-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 21L9 4H15L20 21" stroke="#6F3E22" stroke-width="2" fill="none"/>
+                  <line x1="10" y1="4" x2="10" y2="15" stroke="#5E4738" stroke-width="1.5"/>
+                  <line x1="14" y1="4" x2="14" y2="15" stroke="#5E4738" stroke-width="1.5"/>
+                  <rect x="8" y="15" width="8" height="3" rx="1" fill="#B82925"/>
+                </svg>
+                <span>দোলনা</span>
+              </li>
+              <li class="park-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 20V6L19 20" stroke="#B82925" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                  <line x1="5" y1="11" x2="9" y2="11" stroke="#6F3E22" stroke-width="2"/>
+                  <line x1="5" y1="16" x2="9" y2="16" stroke="#6F3E22" stroke-width="2"/>
+                </svg>
+                <span>স্লিপ</span>
+              </li>
+              <li class="park-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <ellipse cx="12" cy="14" rx="9" ry="3.5" fill="#B82925"/>
+                  <line x1="6" y1="17" x2="6" y2="21" stroke="#6F3E22" stroke-width="2"/>
+                  <line x1="12" y1="17.5" x2="12" y2="21" stroke="#6F3E22" stroke-width="2"/>
+                  <line x1="18" y1="17" x2="18" y2="21" stroke="#6F3E22" stroke-width="2"/>
+                </svg>
+                <span>ট্রাম্পোলিন</span>
+              </li>
+              <li class="park-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="11" r="6.5" stroke="#B82925" stroke-width="2" fill="none"/>
+                  <line x1="12" y1="4.5" x2="12" y2="17.5" stroke="#6F3E22" stroke-width="1.8"/>
+                  <line x1="5.5" y1="11" x2="18.5" y2="11" stroke="#6F3E22" stroke-width="1.8"/>
+                  <line x1="12" y1="17.5" x2="12" y2="22" stroke="#6F3E22" stroke-width="2.5"/>
+                </svg>
+                <span>ঘূর্ণি ঢেঁকি</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="amenity-card">
+            <svg class="amenity-card__icon" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="8" y="10" width="22" height="22" rx="4" fill="#6F3E22"/>
+              <text x="19" y="26" text-anchor="middle" fill="#FFFFFF" font-family="'Baloo Da 2', sans-serif" font-size="14" font-weight="700">P</text>
+              <rect x="26" y="34" width="30" height="14" rx="4" fill="#B82925"/>
+              <circle cx="34" cy="50" r="5" fill="#24140E"/>
+              <circle cx="48" cy="50" r="5" fill="#24140E"/>
+            </svg>
+            <h3>বাইক ও বাইরে গাড়ি পার্কিং</h3>
+            <p>বাইকে পার্কিং এবং বাইরে চার চাকা গাড়ি পার্কিংয়ের সুব্যবস্থা রয়েছে।</p>
+          </article>
+
+          <article class="amenity-card">
+            <svg class="amenity-card__icon" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M12 22L44 14L50 28L18 36Z" fill="#6F3E22"/>
+              <circle cx="48" cy="22" r="4" fill="#B82925"/>
+              <path d="M16 32V48H10" stroke="#5E4738" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            </svg>
+            <h3>সিসিটিভি সিকিউরিটি</h3>
+            <p>সিসিটিভি সিকিউরিটি ব্যবস্থা রয়েছে।</p>
+          </article>
+
+          <article class="amenity-card">
+            <svg class="amenity-card__icon" viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="22" fill="#F3E6D3" stroke="#6F3E22" stroke-width="2.5"/>
+              <path d="M32 16C26 24 23 30 23 35C23 40 27 44 32 44C37 44 41 40 41 35C41 30 38 24 32 16Z" fill="#B82925"/>
+              <path d="M44 18L46 22L50 24L46 26L44 30L42 26L38 24L42 22Z" fill="#6F3E22"/>
+            </svg>
+            <h3>পরিষ্কার ওয়াশরুম</h3>
+            <p>পরিষ্কার ওয়াশরুমের ব্যবস্থা রয়েছে।</p>
+          </article>
+        </div>
+
+        <div class="info-split">
+          <div class="info-panel">
+            <h3>কীভাবে আসবেন (যাতায়াত নির্দেশিকা)</h3>
+            <ul class="route-list">
+              <li>শ্যামনগর স্টেশনে নেমে ২৩ নম্বর রেলগেট দিয়ে ফিডার রোড হয়ে অটোতে সরাসরি বাসুদেবপুর মোড়।</li>
+              <li>অথবা ব্যারাকপুর ওয়্যারলেস মোড় বা নৈহাটি থেকে <span lang="en">DN-5</span> বাস/অটোতে বাসুদেবপুর মোড়।</li>
+            </ul>
+          </div>
+
+          <div class="info-panel">
+            <h3>কাছাকাছি দর্শনীয় স্থান</h3>
+            <ul class="attractions-list">
+              <li class="attraction-item">
+                <svg class="attraction-icon" aria-hidden="true"><use href="#temple-icon"></use></svg>
+                <span>মা ব্রহ্মময়ী মন্দির</span>
+              </li>
+              <li class="attraction-item">
+                <svg class="attraction-icon" aria-hidden="true"><use href="#temple-icon"></use></svg>
+                <span>কৃষ্ণ মন্দির</span>
+              </li>
+              <li class="attraction-item">
+                <svg class="attraction-icon" aria-hidden="true"><use href="#temple-icon"></use></svg>
+                <span>রামকৃষ্ণ মন্দির</span>
+              </li>
+              <li class="attraction-item">
+                <svg class="attraction-icon" aria-hidden="true"><use href="#temple-icon"></use></svg>
+                <span>সিদ্ধেশ্বরী মন্দির</span>
+              </li>
+              <li class="attraction-item">
+                <svg class="attraction-icon" aria-hidden="true"><use href="#temple-icon"></use></svg>
+                <span>শ্যামনগর কালী মন্দির</span>
+              </li>
+              <li class="attraction-item">
+                <svg class="attraction-icon" aria-hidden="true"><use href="#temple-icon"></use></svg>
+                <span>বার্তির বিল</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT -->
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">যোগাযোগ</span>
+          <h2 id="contact-title">ঠিকানা, সময়সূচি ও সরাসরি বুকিং</h2>
+          <p class="section-lead">
+            পিকনিক ও জন্মদিন, অন্নপ্রাশন, অ্যানিভার্সারি, আইবুড়ো ভাত বা কর্পোরেট মিটিং বুকিং ও তথ্যের জন্য সরাসরি <span lang="en">WhatsApp</span>, ফোন বা ইমেইলে যোগাযোগ করুন।
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>ঠিকানা ও খোলার সময়</h3>
+            <dl class="contact-dl">
+              <div>
+                <dt>ঠিকানা</dt>
+                <dd>বাসুদেবপুর মোড়, কল্যাণী এক্সপ্রেসওয়ে, গুরদহ, শ্যামনগর, ভাটপাড়া, পশ্চিমবঙ্গ – ৭৪৩১২৭</dd>
+              </div>
+              <div>
+                <dt>খোলার সময়</dt>
+                <dd>প্রতিদিন সকাল ১০:০০ – রাত ১০:৪৫</dd>
+              </div>
+              <div>
+                <dt>জনপ্রতি আনুমানিক খরচ</dt>
+                <dd>₹১ – ₹২০০ জনপ্রতি</dd>
+              </div>
+              <div>
+                <dt>ইমেইল</dt>
+                <dd><a href="mailto:chayeerdhaba@gmail.com">chayeerdhaba@gmail.com</a></dd>
+              </div>
+              <div>
+                <dt>অফিশিয়াল ফেসবুক পেজ</dt>
+                <dd><a href="https://www.facebook.com/chayeerdhaba/" target="_blank" rel="noopener noreferrer">https://www.facebook.com/chayeerdhaba/<span class="sr-only"> (নতুন ট্যাবে খোলে)</span></a></dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="contact-card">
+            <h3>সরাসরি <span lang="en">WhatsApp</span> ও ফোন নম্বর</h3>
+            <div class="contact-actions">
+              <a class="btn btn--primary" href="https://wa.me/916289631525" target="_blank" rel="noopener noreferrer"><span lang="en">WhatsApp</span>-এ বুকিং (062896 31525)<span class="sr-only"> (নতুন ট্যাবে খোলে)</span></a>
+              <a class="btn btn--secondary" href="tel:+916289631525">সরাসরি কল: 062896 31525</a>
+            </div>
+
+            <dl class="contact-dl">
+              <div>
+                <dt>অন্যান্য যোগাযোগ নম্বর</dt>
+                <dd>
+                  <ul class="phone-list">
+                    <li><a class="phone-link" href="tel:+918697560458">086975 60458</a></li>
+                    <li><a class="phone-link" href="tel:+919874843927">098748 43927</a></li>
+                    <li><a class="phone-link" href="tel:+919836837324">098368 37324</a></li>
+                  </ul>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <svg class="footer-emblem" viewBox="0 0 360 156" role="img" aria-labelledby="footer-emblem-title">
+          <title id="footer-emblem-title">চায়ের ধাবা শ্যামনগর লোগো — ফুটার</title>
+          <circle cx="96" cy="58" r="50" fill="#B82925" stroke="#F0B43C" stroke-width="2.5"/>
+          <text x="96" y="54" text-anchor="middle" fill="#FFFFFF" font-family="'Baloo Da 2', 'Hind Siliguri', sans-serif" font-size="20" font-weight="700">চায়ের</text>
+          <text x="96" y="77" text-anchor="middle" fill="#FFFFFF" font-family="'Baloo Da 2', 'Hind Siliguri', sans-serif" font-size="20" font-weight="700">ধাবা</text>
+
+          <g transform="translate(166, 12)">
+            <path class="steam-wisp" d="M26 24C21 15 31 9 25 1" stroke="#F0B43C" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path class="steam-wisp steam-wisp--delay" d="M40 24C35 15 45 9 39 1" stroke="#FBF6EE" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+            <path class="steam-wisp" d="M54 25C50 17 58 11 53 3" stroke="#F0B43C" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            <path d="M16 36H64L57 86C56.4 90 53 93 49 93H31C27 93 23.6 90 23 86L16 36Z" fill="#6F3E22" stroke="#F0B43C" stroke-width="2"/>
+            <ellipse cx="40" cy="36" rx="24.5" ry="6" fill="#9E5B34" stroke="#F0B43C" stroke-width="1.5"/>
+            <ellipse cx="40" cy="36.5" rx="18" ry="3.6" fill="#D58D4C"/>
+            <path d="M21 56C33 60 47 60 59 56" stroke="#9E5B34" stroke-width="2" fill="none"/>
+            <path d="M23 71C34 74 46 74 57 71" stroke="#9E5B34" stroke-width="2" fill="none"/>
+          </g>
+
+          <text x="180" y="138" text-anchor="middle" fill="#FFFFFF" font-family="'Baloo Da 2', 'Hind Siliguri', sans-serif" font-size="18.5" font-weight="600">প্রত্যেক চুমুকে ইন্সপিরেশন</text>
+        </svg>
+
+        <nav class="footer-nav" aria-label="ফুটার নেভিগেশন">
+          <a href="#home">হোম</a>
+          <a href="#menu">মেনু</a>
+          <a href="#packages">পিকনিক প্যাকেজ</a>
+          <a href="#gallery">গ্যালারি</a>
+          <a href="#about">আমাদের সম্পর্কে</a>
+          <a href="#contact">যোগাযোগ</a>
+        </nav>
+      </div>
+
+      <p class="footer-disclaimer">
+        ডেমো প্রিভিউ — এটি একটি প্রদর্শনী ওয়েবসাইট; কোনো ফর্ম, পেমেন্ট বা ব্যক্তিগত তথ্য সংগ্রহ করা হয় না। <span lang="en">WhatsApp</span>, ফোন বা ইমেইল লিংক বাইরের অ্যাপে খোলে।
+      </p>
+      <p class="footer-copy">© ২০২৬ চায়ের ধাবা শ্যামনগর (ডেমো প্রিভিউ)</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Mobile navigation drawer
+      var navToggle = document.querySelector('.nav-toggle');
+      var navDrawer = document.getElementById('nav-drawer');
+
+      function setDrawer(open) {
+        if (!navToggle || !navDrawer) return;
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        navToggle.setAttribute('aria-label', open ? 'নেভিগেশন মেনু বন্ধ করুন' : 'নেভিগেশন মেনু খুলুন');
+        navDrawer.classList.toggle('is-open', open);
+      }
+
+      if (navToggle && navDrawer) {
+        navToggle.addEventListener('click', function () {
+          var isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+          setDrawer(!isOpen);
+        });
+
+        navDrawer.addEventListener('click', function (e) {
+          if (e.target && typeof e.target.closest === 'function' && e.target.closest('a[href^="#"]')) {
+            setDrawer(false);
+          }
+        });
+
+        document.addEventListener('click', function (e) {
+          if (
+            navToggle.getAttribute('aria-expanded') === 'true' &&
+            !navDrawer.contains(e.target) &&
+            !navToggle.contains(e.target)
+          ) {
+            setDrawer(false);
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+            setDrawer(false);
+            navToggle.focus();
+          }
+        });
+      }
+
+      // WAI-ARIA Tabs for Menu Categories (applied dynamically so no-JS view stays clean)
+      var tabList = document.querySelector('.menu-tabs');
+      if (!tabList) return;
+
+      tabList.setAttribute('role', 'tablist');
+      var tabs = Array.prototype.slice.call(tabList.querySelectorAll('.menu-tab'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('.menu-panel'));
+
+      tabs.forEach(function (tab) {
+        var panelId = tab.getAttribute('data-panel');
+        tab.setAttribute('role', 'tab');
+        if (panelId) {
+          tab.setAttribute('aria-controls', panelId);
+        }
+      });
+
+      panels.forEach(function (panel) {
+        var tabId = panel.getAttribute('data-tab');
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('tabindex', '0');
+        if (tabId) {
+          panel.setAttribute('aria-labelledby', tabId);
+        }
+      });
+
+      function activateTab(tab, moveFocus) {
+        var targetId = tab.getAttribute('aria-controls');
+        tabs.forEach(function (item) {
+          var selected = item === tab;
+          item.setAttribute('aria-selected', selected ? 'true' : 'false');
+          item.setAttribute('tabindex', selected ? '0' : '-1');
+        });
+        panels.forEach(function (panel) {
+          if (panel.id === targetId) {
+            panel.removeAttribute('hidden');
+          } else {
+            panel.setAttribute('hidden', '');
+          }
+        });
+        if (moveFocus) {
+          tab.focus();
+        }
+      }
+
+      // Initialize first tab active and hide inactive panels when JS is active
+      if (tabs.length > 0) {
+        activateTab(tabs[0], false);
+      }
+
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+          activateTab(tab, false);
+        });
+
+        tab.addEventListener('keydown', function (e) {
+          var nextIndex = null;
+          if (e.key === 'ArrowRight') {
+            nextIndex = (index + 1) % tabs.length;
+          } else if (e.key === 'ArrowLeft') {
+            nextIndex = (index - 1 + tabs.length) % tabs.length;
+          } else if (e.key === 'Home') {
+            nextIndex = 0;
+          } else if (e.key === 'End') {
+            nextIndex = tabs.length - 1;
+          }
+
+          if (nextIndex !== null) {
+            e.preventDefault();
+            activateTab(tabs[nextIndex], true);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
