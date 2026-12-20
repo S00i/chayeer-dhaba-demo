@@ -10,7 +10,8 @@ A self-contained, Bengali-first (`lang="bn"`) static **DEMO** landing page for *
 
 | File / Folder | Purpose |
 |---|---|
-| `index.html` | Single self-contained HTML5 page (v2 Premium 3D Scroll Upgrade) with embedded CSS, vanilla JS (mobile drawer, WAI-ARIA menu tabs, rAF scroll engine, IntersectionObserver reveals/battery pause, and interactive 3D coverflow carousel), inline SVG logo/illustrations/dividers, 12 wired owner-confirmed client photos, and 4 remaining labeled placeholder slots. |
+| `index.html` | Single self-contained HTML5 page (v3 "Everything 3D Scroll" Motion Upgrade) with embedded CSS, vanilla JS (mobile drawer, WAI-ARIA menu tabs with 3D flip reveal, damped rAF scroll & pointer-parallax engine, scoped `IntersectionObserver` pausing, interactive 3D coverflow carousel, and Cinema Tour pill), real brand logo (`assets/logo.webp`), inline SVG illustrations/dividers, 12 wired owner-confirmed client photos, and 4 remaining labeled placeholder slots. |
+| `assets/logo.webp` | Owner-supplied Chayeer Dhaba brand logo (`480×480` native, rendered `≤ 148px` in header, hero, and footer — never upscaled). |
 | `assets/photos/` | 12 owner-confirmed client photos (`260×260` px, local relative paths, used in gallery cards with `object-fit: cover` — never full-bleed). |
 | `README.md` | Project overview, local preview instructions, external font disclosure, slot-to-photo mapping, gallery contents, and excluded-photo documentation. |
 | `BRIEF.md` | Original project order brief (reference input; unmodified). |
@@ -37,30 +38,32 @@ A self-contained, Bengali-first (`lang="bn"`) static **DEMO** landing page for *
 
 ---
 
-## v2 Premium 3D Scroll & Motion Upgrade
+## v3 "Everything 3D Scroll" Motion System
 
-`index.html` includes a phone-first, zero-dependency vanilla CSS + JS motion system:
+`index.html` features a phone-first, zero-dependency vanilla CSS + JS 3D scroll choreography system:
 
-1. **rAF Scroll Engine (`--sp`) & Battery-Safe Observers**
-   - A single `requestAnimationFrame`-throttled scroll loop with passive `scroll` and `resize` listeners reads section rects in one batch and writes `--sp` (`0` to `1` across viewport travel) onto each `[data-scroll-section]`.
-   - `IntersectionObserver` adds `.is-revealed` per `.reveal-item` for JS-gated staggered reveals (always visible if JS is disabled) and `.in-view` on `[data-scroll-section]`, and toggles `.anim-paused` (`animation-play-state: paused`) on offscreen ambient scopes (`.ambient-bg` also pauses on `visibilitychange` when the tab is hidden).
-   - Anchor links use `html { scroll-behavior: smooth }` (set to `auto` under `prefers-reduced-motion: reduce`), and sticky header blur/solidify activates on scroll with a solid-color fallback.
+1. **Damped Smooth-Progress rAF Engine (`--page-p`, `--sp`, `--cp`) & Pointer Parallax (`0.06`)**
+   - A single `requestAnimationFrame` loop (driven by passive `scroll`, `resize`, and fine-pointer `pointermove` listeners) measures section and card/panel rects in one batched read pass before writing CSS custom properties.
+   - Scroll progress is exponentially damped (`smooth += (target - smooth) * (1 - Math.exp(-8 * dt))`) and written to `--page-p` (root/header), `--sp` (`[data-scroll-section]`), and per-card/per-panel `--cp` (`-1..+1` viewport-relative progress), with automatic idle sleep once values settle.
+   - Fine-pointer devices (`(hover: hover) and (pointer: fine)`) apply `0.06`-lerped `--mx`/`--my` pointer parallax on the `#home` hero diorama and `#gallery-coverflow` stage.
+   - **Mandatory Reading-Zone Flatness:** Every card and panel (`#menu`, `#gallery-grid-wrap`, `#about`, `#contact`) eases to `0deg` tilt across `-0.4 <= --cp <= 0.4` so Bengali typography is never tilted while reading. Scroll-scrubbed outer wrappers are decoupled from inner hover surfaces (`.menu-card__inner`, etc.) so hover transitions never fight `--cp`.
 
-2. **3D Coverflow Photo Carousel (`#gallery-coverflow`, "৩ডি গ্যালারি") & Gallery 3D Tilt**
-   - Located inside the deep evening (`#1F130C` kulhad brown + `#F0C75E` gold glow) `#gallery` section, the 3D coverflow uses `perspective: 1200px` and `transform-style: preserve-3d` to fan 6 client photos (`photo-02.jpg`, `photo-05.jpg`, `photo-08.jpg`, `photo-13.webp`, `photo-04.jpg`, `photo-11.webp`) in 3D space (`rotateY`, `translateX`, `translateZ`, scale, and opacity falloff) scrubbed directly by `--sp`.
-   - **How to use without scrolling:**
-     - **Touch / Pointer Swipe:** Drag left or right across the carousel viewport.
-     - **Buttons & Dots:** Use the **← আগের** / **পরের →** buttons, click any side card, or select one of the 6 dot indicators.
-     - **Keyboard:** Focus the carousel viewport (`Tab`) and press `ArrowLeft`, `ArrowRight`, `Home`, or `End`. Includes localized `aria-roledescription="ক্যারোসেল"`, per-slide Bengali `aria-label`, and an `aria-live="polite"` active-slide announcement on explicit navigation.
-   - The 16-card gallery grid below (`#gallery-grid-wrap`) applies a staggered scroll-linked 3D `rotateX`/`translateY` entrance that settles flat when in view, with every photo kept at `≤ 260px` so native `260×260` photos are never upscaled.
+2. **Per-Section 3D Choreography & Warm-Obsidian Evening Lighting**
+   - **Header (`.site-header`):** Static `backdrop-filter: blur(12px)` glass with solid fallback, scroll-linked brand mark compression (`1 → 0.92`), and a `2px` gold `--page-p` scroll-meter hairline (`scaleX`).
+   - **Hero (`#home`):** Warm-obsidian (`#140B06`–`#1F130C`) + additive-gold (`#a56e36 → #e7bd64 → #f7e6c4`, `mix-blend-mode: screen`) 3-plane 3D diorama with camera-dolly Z/scale breathing, staggered SVG sub-layer parallax, 16 lightweight `translate3d` ember motes (static `box-shadow`, no animated blur), and the owner's brand logo (`assets/logo.webp`) with zero text opacity dimming.
+   - **Menu (`#menu`):** Per-card `--cp` 3D deck cascade across all 80 items (including outer-column desktop `±4deg` `rotateY` converging flat), plus a staggered 3D flip-in (`500ms cubic-bezier(.4, 0, .2, 1)`) on the first 9 cards when switching tabs.
+   - **Picnic Packages (`#packages`):** Signature 3D hinge unfold (`perspective(1400px) rotateX(44deg → 0deg)`, `origin-top`) revealing the 3-tier triptych convergence (center tier proud in Z on desktop, `রয়্যাল চয়েস` brass accent on Royal).
+   - **Gallery (`#gallery`):** Warm-obsidian evening stage with 12 ember motes, sticky-runway 3D coverflow (`height: 135vh` + `position: sticky` on `≥48rem` & `≥660px` viewports; softened `±42deg` tilt; `340px` min track height; decoupled `manualActive` lock per visit so scrolling doesn't override manual swipe/button/dot/keyboard selection; `will-change` scoped only to `.is-scrolling`/`.is-dragging`), and per-card `--cp` 3D photo-wall entrance across all 16 cards.
+   - **Amenities, Directions & Contact (`#about`, `#contact`):** Per-card isometric rise with forward-Z icon plane (`translateZ(20px)` on desktop fine-pointer, flattened below `48rem`/`hover: none`), sequential kids-park chip pop (`--pi`), opposing 3D gate-fold guidebook panels (`rotateY(±12deg → 0deg)`), temple chip Z-cascade (`--ti`), dual-card contact converge, and action CTA hover Z-lift.
+   - **Footer (`footer.site-footer`):** Evening obsidian palette with 8 ember motes, static `assets/logo.webp` brand lockup, and scroll-driven horizon unfold settling 100% flat at page bottom.
 
-3. **Continuous Ambient Background & Section Parallax Decor**
-   - A fixed `.ambient-bg` layer behind content runs continuous CSS keyframe animations while scrolling and idle: 3 warm terracotta/gold glow blobs, 4 rising tea-steam wisps, and 8 twinkling string-light gold dots.
-   - Subtle background-only parallax ornament layers (`.parallax-decor`) drift gently with `--sp`, and inline SVG wave/dotted dividers separate sections.
+3. **Cinema Tour Pill (`.cinema-tour`)**
+   - Fixed bottom-center warm-obsidian pill (`backdrop-filter: blur(24px)`) with a `Play / Pause` (`সিনেমা ট্যুর` / `বিরতি`, `aria-pressed`) toggle and live `%` progress readout.
+   - Automatically smooth-scrolls the full page over ~24 seconds via `rAF`, pausing immediately on any user wheel, touch, pointer outside the pill, or scroll-key input.
 
 4. **`prefers-reduced-motion: reduce` Behavior**
-   - Disables all keyframe animations, transitions, scroll-scrub transforms, parallax layers, and the fixed ambient layer (`display: none`).
-   - Switches smooth scrolling to `auto`, renders all reveal items immediately at `opacity: 1`, and converts the 3D coverflow into a static horizontal snap-scroll row (`scroll-snap-type: x mandatory`) with prev/next/dot/keyboard support intact.
+   - Disables all keyframe animations, transitions, scroll-scrub/parallax transforms, sticky coverflow runway, ember motes, header progress hairline, and the **Cinema Tour pill** (`display: none` + disabled control).
+   - Media-query `change` listener halts any active Cinema Tour, clears inline `--page-p`, `--sp`, `--cp`, `--mx`, `--my`, `--manual-pos` variables, and re-syncs the coverflow to a static horizontal `scroll-snap-type: x mandatory` strip with prev/next/dot/keyboard controls intact.
 
 ---
 
@@ -110,7 +113,7 @@ Out of the 15 client-supplied files, 3 are **intentionally excluded** and were *
 |---|---|---|
 | `photo-06.jpg` | **Excluded** | Children visible on trampoline (privacy flag) and inferior composition. |
 | `photo-14.webp` | **Excluded** | Exact duplicate of `photo-09.webp`. |
-| `photo-15.webp` | **Excluded** | Logo graphic — used as reference for the inline SVG brand logo recreation only, not as a site photo. |
+| `photo-15.webp` | **Excluded** | Original logo graphic source file — not used on the page; the brand logo is now rendered from `assets/logo.webp` (header, hero, footer). |
 
 ---
 
@@ -132,4 +135,4 @@ Out of the 15 client-supplied files, 3 are **intentionally excluded** and were *
 | `photo-12.webp` | Yes | Gallery grid (#6) |
 | `photo-13.webp` | Yes | Gallery grid (#2) |
 | `photo-14.webp` | **No** | Excluded — exact duplicate of `photo-09.webp` |
-| `photo-15.webp` | **No** | Excluded — logo graphic (SVG reference only) |
+| `photo-15.webp` | **No** | Excluded — original logo source file not used on the page (brand logo is rendered from `assets/logo.webp` in header, hero, and footer) |
