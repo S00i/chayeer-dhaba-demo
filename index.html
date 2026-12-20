@@ -18,6 +18,9 @@
       --ink: #24140E;
       --muted: #5E4738;
       --gold: #F0B43C;
+      --gold-glow: #F0C75E;
+      --evening-bg: #1F130C;
+      --evening-card: #2B1B12;
       --border: #DECBB4;
       --font-display: 'Baloo Da 2', 'Hind Siliguri', 'Noto Sans Bengali', 'Nirmala UI', system-ui, sans-serif;
       --font-body: 'Hind Siliguri', 'Noto Sans Bengali', 'Nirmala UI', 'Kohinoor Bangla', system-ui, sans-serif;
@@ -25,6 +28,8 @@
       --radius: 1rem;
       --radius-sm: 0.625rem;
       --shadow: 0 10px 28px rgba(36, 20, 14, 0.08);
+      --shadow-soft: 0 8px 22px rgba(36, 20, 14, 0.07), 0 2px 6px rgba(36, 20, 14, 0.04);
+      --shadow-lift: 0 18px 36px rgba(36, 20, 14, 0.14), 0 4px 12px rgba(184, 41, 37, 0.09);
     }
 
     *, *::before, *::after {
@@ -32,14 +37,9 @@
     }
 
     html {
+      scroll-behavior: smooth;
       scroll-padding-top: 5.5rem;
       -webkit-text-size-adjust: 100%;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      html {
-        scroll-behavior: smooth;
-      }
     }
 
     body {
@@ -50,6 +50,130 @@
       color: var(--ink);
       background-color: var(--cream);
       overflow-x: clip;
+      position: relative;
+    }
+
+    main,
+    .site-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Continuous Ambient Background (fixed behind content, CSS keyframes) */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      contain: layout paint;
+    }
+
+    .ambient-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(56px);
+      opacity: 0.14;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .ambient-blob--1 {
+      width: clamp(18rem, 42vw, 34rem);
+      height: clamp(18rem, 42vw, 34rem);
+      top: -8%;
+      left: -10%;
+      background: radial-gradient(circle, rgba(184, 41, 37, 0.45) 0%, rgba(240, 180, 60, 0.18) 55%, transparent 75%);
+      animation: ambientBlobDriftA 48s ease-in-out infinite alternate;
+    }
+
+    .ambient-blob--2 {
+      width: clamp(16rem, 38vw, 30rem);
+      height: clamp(16rem, 38vw, 30rem);
+      top: 38%;
+      right: -12%;
+      background: radial-gradient(circle, rgba(240, 199, 94, 0.45) 0%, rgba(184, 41, 37, 0.15) 60%, transparent 75%);
+      animation: ambientBlobDriftB 58s ease-in-out infinite alternate;
+    }
+
+    .ambient-blob--3 {
+      width: clamp(15rem, 34vw, 28rem);
+      height: clamp(15rem, 34vw, 28rem);
+      bottom: -10%;
+      left: 18%;
+      background: radial-gradient(circle, rgba(111, 62, 34, 0.38) 0%, rgba(240, 180, 60, 0.2) 55%, transparent 75%);
+      animation: ambientBlobDriftC 66s ease-in-out infinite alternate;
+    }
+
+    .ambient-steam {
+      position: absolute;
+      bottom: -4rem;
+      width: clamp(4.5rem, 10vw, 8rem);
+      height: clamp(6rem, 14vw, 11rem);
+      border-radius: 50%;
+      filter: blur(22px);
+      background: radial-gradient(circle, rgba(255, 253, 249, 0.55) 0%, rgba(240, 199, 94, 0.16) 60%, transparent 78%);
+      opacity: 0;
+      animation: ambientSteamRise 16s linear infinite;
+    }
+
+    .ambient-steam--1 { left: 10%; animation-duration: 14s; animation-delay: 0s; }
+    .ambient-steam--2 { left: 34%; animation-duration: 18s; animation-delay: -5s; }
+    .ambient-steam--3 { left: 62%; animation-duration: 15s; animation-delay: -9s; }
+    .ambient-steam--4 { left: 86%; animation-duration: 19s; animation-delay: -13s; }
+
+    .ambient-twinkle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--gold-glow);
+      box-shadow: 0 0 10px 2px rgba(240, 199, 94, 0.55);
+      opacity: 0.25;
+      animation: ambientTwinkle 3.2s ease-in-out infinite;
+    }
+
+    .ambient-twinkle--1 { top: 12%; left: 8%; animation-delay: 0s; animation-duration: 2.6s; }
+    .ambient-twinkle--2 { top: 16%; left: 26%; animation-delay: 0.8s; animation-duration: 3.4s; }
+    .ambient-twinkle--3 { top: 11%; left: 48%; animation-delay: 1.4s; animation-duration: 2.8s; }
+    .ambient-twinkle--4 { top: 15%; left: 72%; animation-delay: 0.4s; animation-duration: 3.6s; }
+    .ambient-twinkle--5 { top: 13%; left: 91%; animation-delay: 1.9s; animation-duration: 2.9s; }
+    .ambient-twinkle--6 { top: 54%; left: 6%; animation-delay: 1.1s; animation-duration: 3.5s; }
+    .ambient-twinkle--7 { top: 68%; left: 94%; animation-delay: 0.6s; animation-duration: 2.7s; }
+    .ambient-twinkle--8 { top: 82%; left: 14%; animation-delay: 1.7s; animation-duration: 3.8s; }
+
+    @keyframes ambientBlobDriftA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(7vw, 6vh, 0) scale(1.08); }
+      100% { transform: translate3d(2vw, 12vh, 0) scale(0.95); }
+    }
+
+    @keyframes ambientBlobDriftB {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-8vw, -5vh, 0) scale(1.1); }
+      100% { transform: translate3d(-3vw, 7vh, 0) scale(0.96); }
+    }
+
+    @keyframes ambientBlobDriftC {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(6vw, -7vh, 0) scale(1.07); }
+      100% { transform: translate3d(-4vw, -3vh, 0) scale(0.94); }
+    }
+
+    @keyframes ambientSteamRise {
+      0% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0; }
+      20% { opacity: 0.22; }
+      65% { transform: translate3d(18px, -48vh, 0) scale(1.18); opacity: 0.16; }
+      100% { transform: translate3d(-12px, -95vh, 0) scale(1.4); opacity: 0; }
+    }
+
+    @keyframes ambientTwinkle {
+      0%, 100% { opacity: 0.18; transform: scale(0.85); }
+      50% { opacity: 0.85; transform: scale(1.25); }
+    }
+
+    .anim-paused,
+    .anim-paused * {
+      animation-play-state: paused !important;
     }
 
     h1, h2, h3, p, ul, ol, figure, blockquote {
@@ -143,14 +267,101 @@
       max-width: var(--container);
       margin-inline: auto;
       padding-inline: clamp(1rem, 4vw, 2rem);
+      position: relative;
+      z-index: 1;
     }
 
     .section {
+      position: relative;
+      overflow: clip;
       padding: clamp(3rem, 6vw, 4.5rem) 0;
     }
 
     .section--alt {
       background-color: var(--cream-alt);
+    }
+
+    /* Section Parallax Decor Layers (ornaments only, never text/controls) */
+    .section-decor-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .parallax-decor {
+      position: absolute;
+      pointer-events: none;
+      transform: translate3d(0, calc((var(--sp, 0.5) - 0.5) * var(--py, -44px)), 0);
+    }
+
+    .is-scrolling [data-scroll-section].in-view .parallax-decor {
+      will-change: transform;
+    }
+
+    .parallax-decor--orb {
+      width: clamp(12rem, 28vw, 22rem);
+      height: clamp(12rem, 28vw, 22rem);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240, 180, 60, 0.14) 0%, rgba(184, 41, 37, 0.06) 55%, transparent 74%);
+    }
+
+    .parallax-decor--top-right { top: -3rem; right: -4rem; --py: -52px; }
+    .parallax-decor--bottom-left { bottom: -3rem; left: -4rem; --py: 48px; }
+    .parallax-decor--mid-right { top: 28%; right: 2%; --py: -38px; opacity: 0.22; }
+    .parallax-decor--svg {
+      width: clamp(6rem, 14vw, 10rem);
+      height: auto;
+      opacity: 0.16;
+    }
+
+    /* Decorative SVG Section Dividers */
+    .section-divider {
+      position: relative;
+      z-index: 1;
+      line-height: 0;
+      overflow: hidden;
+      background-color: var(--cream);
+    }
+
+    .section-divider--to-alt {
+      background-color: var(--cream);
+      color: var(--cream-alt);
+    }
+
+    .section-divider--to-cream {
+      background-color: var(--cream-alt);
+      color: var(--cream);
+    }
+
+    .section-divider--to-evening {
+      background-color: var(--cream-alt);
+      color: var(--evening-bg);
+    }
+
+    .section-divider--from-evening {
+      background-color: var(--evening-bg);
+      color: var(--cream-alt);
+    }
+
+    .section-divider svg {
+      width: 100%;
+      height: clamp(28px, 4.5vw, 48px);
+      display: block;
+    }
+
+    /* JS-Gated Section Reveals */
+    .js .reveal-item {
+      opacity: 0;
+      transform: perspective(900px) translateY(18px) rotateX(4deg);
+      transition: opacity 520ms cubic-bezier(.2, .7, .2, 1), transform 520ms cubic-bezier(.2, .7, .2, 1);
+      transition-delay: calc(var(--ri, 0) * 65ms);
+    }
+
+    .js .reveal-item.is-revealed {
+      opacity: 1;
+      transform: perspective(900px) translateY(0) rotateX(0deg);
     }
 
     .section-header {
@@ -197,6 +408,7 @@
     .btn--primary {
       background-color: var(--red);
       color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(184, 41, 37, 0.28);
     }
 
     .btn--primary:hover {
@@ -228,14 +440,27 @@
       .menu-card,
       .package-card,
       .amenity-card,
-      .gallery-card,
+      .info-panel,
+      .contact-card,
       .nav-link {
-        transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        transition: transform 0.24s cubic-bezier(.2, .7, .2, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.24s ease;
       }
 
+      .menu-card:hover,
+      .menu-card:focus-within,
       .package-card:hover,
+      .package-card:focus-within,
       .amenity-card:hover,
-      .gallery-card:hover {
+      .amenity-card:focus-within,
+      .info-panel:hover,
+      .contact-card:hover,
+      .contact-card:focus-within {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lift);
+        border-color: rgba(184, 41, 37, 0.35);
+      }
+
+      .btn:hover {
         transform: translateY(-2px);
       }
     }
@@ -246,10 +471,27 @@
       top: 0;
       z-index: 100;
       min-height: 68px;
-      background: rgba(251, 246, 238, 0.96);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
+      background-color: #FBF6EE;
       border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    @supports (backdrop-filter: blur(10px)) {
+      .site-header {
+        background-color: rgba(251, 246, 238, 0.88);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+      }
+
+      .site-header.is-scrolled {
+        background-color: rgba(251, 246, 238, 0.96);
+      }
+    }
+
+    .site-header.is-scrolled {
+      background-color: #FBF6EE;
+      border-bottom-color: rgba(111, 62, 34, 0.26);
+      box-shadow: 0 8px 24px rgba(36, 20, 14, 0.1);
     }
 
     .header-inner {
@@ -278,7 +520,7 @@
     }
 
     .nav-toggle {
-      display: inline-flex;
+      display: none;
       align-items: center;
       justify-content: center;
       gap: 0.4rem;
@@ -294,6 +536,10 @@
       font-weight: 700;
       font-size: 0.95rem;
       cursor: pointer;
+    }
+
+    .js .nav-toggle {
+      display: inline-flex;
     }
 
     .site-nav {
@@ -339,7 +585,8 @@
     }
 
     @media (min-width: 64rem) {
-      .nav-toggle {
+      .nav-toggle,
+      .js .nav-toggle {
         display: none;
       }
 
@@ -364,6 +611,8 @@
 
     /* Hero */
     .hero {
+      position: relative;
+      overflow: clip;
       background: linear-gradient(135deg, #24140E 0%, #3A1712 52%, #4A1A15 100%);
       color: #FBF6EE;
       padding: clamp(2.5rem, 6vw, 4.5rem) 0;
@@ -375,6 +624,9 @@
       grid-template-columns: 1fr;
       gap: 2rem;
       align-items: center;
+      --hero-exit: max(0, calc((var(--sp, 0.5) - 0.58) * 2.4));
+      transform: translate3d(0, calc(var(--hero-exit) * -22px), 0);
+      opacity: calc(1 - min(0.32, var(--hero-exit) * 0.32));
     }
 
     .hero-grid > * {
@@ -457,18 +709,43 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.85rem;
+      align-items: center;
+    }
+
+    .hero-cta-glow {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .hero-cta-glow::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 14px;
+      background: radial-gradient(circle, rgba(240, 199, 94, 0.48) 0%, rgba(184, 41, 37, 0.2) 55%, transparent 75%);
+      filter: blur(8px);
+      z-index: -1;
+      pointer-events: none;
     }
 
     .hero-visual {
-      background: radial-gradient(circle at 50% 45%, rgba(240, 180, 60, 0.16), rgba(36, 20, 14, 0.25) 70%);
-      border: 1px solid rgba(240, 180, 60, 0.35);
+      position: relative;
+      background: radial-gradient(circle at 50% 45%, rgba(240, 180, 60, 0.2), rgba(36, 20, 14, 0.35) 70%);
+      border: 1px solid rgba(240, 180, 60, 0.38);
       border-radius: var(--radius);
       padding: 1.25rem;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
+      transform: translate3d(0, calc((var(--sp, 0.5) - 0.5) * -32px), 0);
     }
 
     .hero-scene-svg {
       width: 100%;
       height: auto;
+    }
+
+    .hero-floating-kulhad {
+      transform-box: fill-box;
+      transform-origin: center;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -485,10 +762,19 @@
 
       @keyframes bulbGlow {
         0%, 100% {
-          opacity: 0.82;
+          opacity: 0.78;
         }
         50% {
           opacity: 1;
+        }
+      }
+
+      @keyframes kulhadFloat {
+        0%, 100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-4px);
         }
       }
 
@@ -508,6 +794,10 @@
 
       .string-bulb--alt {
         animation-delay: 1.4s;
+      }
+
+      .hero-floating-kulhad {
+        animation: kulhadFloat 4.4s ease-in-out infinite;
       }
     }
 
@@ -604,7 +894,8 @@
       padding: 1rem 1.1rem;
       background-color: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
     }
 
     .menu-card__name {
@@ -701,7 +992,7 @@
       border: 1px solid var(--border);
       border-top: 5px solid var(--red);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-soft);
     }
 
     .package-card__price {
@@ -732,7 +1023,262 @@
       margin-bottom: 1.25rem;
     }
 
-    /* Gallery */
+    /* Deep Evening Section + 3D Coverflow Gallery */
+    .section--evening {
+      background:
+        radial-gradient(circle at 18% 18%, rgba(184, 41, 37, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 82% 24%, rgba(240, 199, 94, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(111, 62, 34, 0.28) 0%, transparent 55%),
+        var(--evening-bg);
+      color: #FBF6EE;
+    }
+
+    .section--evening h2,
+    .section--evening h3 {
+      color: #FFFFFF;
+    }
+
+    .section--evening .section-eyebrow {
+      background-color: var(--gold-glow);
+      color: var(--evening-bg);
+    }
+
+    .section--evening .section-lead {
+      color: #EEDCC5;
+    }
+
+    .section--evening :focus-visible {
+      outline: 2px solid var(--gold-glow);
+      outline-offset: 2px;
+    }
+
+    /* 3D Coverflow Carousel */
+    .coverflow-section {
+      position: relative;
+      margin-bottom: clamp(2.25rem, 5vw, 3.25rem);
+      padding: 1.25rem 0 1.5rem;
+      border-radius: 1.125rem;
+      background: radial-gradient(circle at 50% 45%, rgba(240, 199, 94, 0.11) 0%, rgba(43, 27, 18, 0.65) 68%, rgba(31, 19, 12, 0.85) 100%);
+      border: 1px solid rgba(240, 199, 94, 0.28);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.38);
+      contain: layout paint;
+      --carousel-step: clamp(106px, 28vw, 158px);
+      --carousel-pos: calc(clamp(0, (var(--sp, 0.5) - 0.14) / 0.72, 1) * 5 + var(--manual-shift, 0));
+    }
+
+    .coverflow-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0 clamp(0.85rem, 3vw, 1.5rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .coverflow-title {
+      margin: 0;
+      font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+      color: var(--gold-glow);
+    }
+
+    .coverflow-hint {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #EEDCC5;
+    }
+
+    .coverflow-viewport {
+      position: relative;
+      perspective: 1200px;
+      overflow: hidden;
+      padding: 0.75rem 0;
+      touch-action: pan-y;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      contain: layout paint;
+    }
+
+    .coverflow-viewport.is-dragging {
+      cursor: grabbing;
+    }
+
+    .coverflow-viewport:focus-visible {
+      outline: 2px solid var(--gold-glow);
+      outline-offset: -4px;
+      border-radius: 0.75rem;
+    }
+
+    .coverflow-track {
+      position: relative;
+      height: clamp(315px, 74vw, 345px);
+      transform-style: preserve-3d;
+    }
+
+    .coverflow-slide {
+      --d: calc(var(--i, 0) - var(--carousel-pos, 2.5));
+      --abs-d: max(var(--d), calc(var(--d) * -1));
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(260px, 70vw);
+      max-width: 260px;
+      margin: 0;
+      background-color: var(--evening-card);
+      border: 1px solid rgba(240, 199, 94, 0.36);
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.52);
+      transform-style: preserve-3d;
+      transform:
+        translate3d(calc(-50% + var(--d) * var(--carousel-step)), -50%, calc(var(--abs-d) * -120px))
+        rotateY(clamp(-65deg, calc(var(--d) * 35deg), 65deg))
+        scale(max(0.66, calc(1 - var(--abs-d) * 0.13)));
+      opacity: max(0.35, calc(1 - var(--abs-d) * 0.22));
+      will-change: transform, opacity;
+      cursor: pointer;
+    }
+
+    .coverflow-slide.is-active {
+      border-color: var(--gold-glow);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.62), 0 0 22px rgba(240, 199, 94, 0.22);
+    }
+
+    .coverflow-track.is-snapping .coverflow-slide {
+      transition: transform 0.38s cubic-bezier(.2, .7, .2, 1), opacity 0.38s ease, border-color 0.25s ease;
+    }
+
+    .coverflow-slide img {
+      display: block;
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+    }
+
+    .coverflow-slide figcaption {
+      padding: 0.6rem 0.75rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #F5E9D8;
+      text-align: center;
+      border-top: 1px solid rgba(240, 199, 94, 0.2);
+      background-color: #24160E;
+    }
+
+    .coverflow-controls {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem 0.75rem;
+      padding: 0.75rem 0.75rem 0;
+    }
+
+    .js .coverflow-controls {
+      display: flex;
+    }
+
+    .carousel-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--gold-glow);
+      background-color: var(--evening-card);
+      color: #FBF6EE;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .carousel-btn:hover {
+      background-color: var(--gold-glow);
+      color: var(--evening-bg);
+    }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.15rem;
+    }
+
+    .carousel-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .carousel-dot__pip {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background-color: rgba(243, 230, 211, 0.4);
+      border: 1px solid rgba(240, 199, 94, 0.55);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .carousel-dot[aria-pressed="true"] .carousel-dot__pip {
+      width: 26px;
+      background-color: var(--gold-glow);
+      border-color: var(--gold-glow);
+    }
+
+    .carousel-status {
+      margin: 0.45rem 0 0;
+      padding-inline: 1rem;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #F5E9D8;
+    }
+
+    /* No-JS fallback: static horizontal scroll-snap row so all 6 coverflow photos remain reachable */
+    html:not(.js) .coverflow-viewport {
+      overflow: visible;
+      cursor: default;
+    }
+
+    html:not(.js) .coverflow-track {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      height: auto;
+      padding: 0.75rem 1rem 1rem;
+      transform-style: flat;
+    }
+
+    html:not(.js) .coverflow-slide {
+      position: static;
+      flex: 0 0 auto;
+      width: min(260px, 76vw);
+      scroll-snap-align: center;
+      transform: none;
+      opacity: 1;
+      will-change: auto;
+      cursor: default;
+    }
+
+    /* Gallery Grid */
     .gallery-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -752,25 +1298,40 @@
     }
 
     .gallery-card {
+      --tilt-done: clamp(0, calc((var(--sp, 0.5) - var(--i, 0) * 0.012) * 2.8), 1);
+      --tilt-rem: calc(1 - var(--tilt-done));
       min-width: 0;
+      width: 100%;
+      max-width: 260px;
+      margin-inline: auto;
       overflow-wrap: break-word;
       display: flex;
       flex-direction: column;
-      margin: 0;
-      background-color: var(--card);
-      border: 1px solid var(--border);
+      margin-top: 0;
+      margin-bottom: 0;
+      background-color: var(--evening-card);
+      border: 1px solid rgba(240, 199, 94, 0.28);
       border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: var(--shadow);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.34);
+      transform: perspective(900px) translate3d(0, calc(var(--tilt-rem) * 18px), 0) rotateX(calc(var(--tilt-rem) * 7deg)) scale(calc(1 - var(--tilt-rem) * 0.03));
+      transition: border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .gallery-card:hover,
+    .gallery-card:focus-within {
+      border-color: var(--gold-glow);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.5), 0 0 18px rgba(240, 199, 94, 0.16);
     }
 
     .gallery-photo {
       width: 100%;
+      max-width: 260px;
       height: auto;
       aspect-ratio: 4 / 3;
       object-fit: cover;
       object-position: center;
-      background-color: var(--cream-alt);
+      background-color: var(--evening-bg);
     }
 
     .gallery-slot {
@@ -799,8 +1360,8 @@
       display: inline-block;
       padding: 0.2rem 0.6rem;
       border-radius: 999px;
-      background-color: var(--gold);
-      color: var(--ink);
+      background-color: var(--gold-glow);
+      color: var(--evening-bg);
       font-size: 0.78rem;
       font-weight: 700;
       line-height: 1.35;
@@ -822,8 +1383,8 @@
       padding: 0.75rem 1rem;
       font-size: 0.92rem;
       font-weight: 600;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
+      color: #F5E9D8;
+      border-top: 1px solid rgba(240, 199, 94, 0.2);
       text-align: center;
     }
 
@@ -854,6 +1415,7 @@
       background-color: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
     }
 
     .amenity-card--park {
@@ -933,6 +1495,7 @@
       background-color: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
     }
 
     .info-panel h3 {
@@ -1002,7 +1565,7 @@
       background-color: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-soft);
     }
 
     .contact-card h3 {
@@ -1126,9 +1689,80 @@
       font-size: 0.875rem;
       color: #DECBB4;
     }
+
+    /* Mandatory Reduced Motion Overrides */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .ambient-bg {
+        display: none;
+      }
+
+      .parallax-decor,
+      .hero-grid,
+      .hero-visual,
+      .gallery-card,
+      .js .reveal-item {
+        transform: none !important;
+        opacity: 1 !important;
+        will-change: auto !important;
+      }
+
+      .coverflow-viewport {
+        overflow: visible;
+        cursor: default;
+      }
+
+      .coverflow-track {
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        height: auto;
+        padding: 0.75rem 1rem 1rem;
+        transform-style: flat;
+      }
+
+      .coverflow-slide {
+        position: static;
+        flex: 0 0 auto;
+        width: min(260px, 76vw);
+        scroll-snap-align: center;
+        transform: none !important;
+        opacity: 1 !important;
+        will-change: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="ambient-blob ambient-blob--1"></span>
+    <span class="ambient-blob ambient-blob--2"></span>
+    <span class="ambient-blob ambient-blob--3"></span>
+    <span class="ambient-steam ambient-steam--1"></span>
+    <span class="ambient-steam ambient-steam--2"></span>
+    <span class="ambient-steam ambient-steam--3"></span>
+    <span class="ambient-steam ambient-steam--4"></span>
+    <span class="ambient-twinkle ambient-twinkle--1"></span>
+    <span class="ambient-twinkle ambient-twinkle--2"></span>
+    <span class="ambient-twinkle ambient-twinkle--3"></span>
+    <span class="ambient-twinkle ambient-twinkle--4"></span>
+    <span class="ambient-twinkle ambient-twinkle--5"></span>
+    <span class="ambient-twinkle ambient-twinkle--6"></span>
+    <span class="ambient-twinkle ambient-twinkle--7"></span>
+    <span class="ambient-twinkle ambient-twinkle--8"></span>
+  </div>
+
   <a class="skip-link" href="#main-content">মূল বিষয়বস্তুতে যান</a>
 
   <!-- Reusable SVG Symbols -->
@@ -1181,7 +1815,11 @@
 
   <main id="main-content">
     <!-- 1. HERO -->
-    <section id="home" class="hero" aria-labelledby="home-title">
+    <section id="home" class="hero" data-scroll-section data-anim-scope aria-labelledby="home-title">
+      <div class="section-decor-layer" aria-hidden="true">
+        <span class="parallax-decor parallax-decor--orb parallax-decor--top-right"></span>
+        <span class="parallax-decor parallax-decor--orb parallax-decor--bottom-left"></span>
+      </div>
       <div class="container hero-grid">
         <div>
           <div class="hero-badges">
@@ -1202,7 +1840,7 @@
             <text x="96" y="77" text-anchor="middle" fill="#FFFFFF" font-family="'Baloo Da 2', 'Hind Siliguri', sans-serif" font-size="20" font-weight="700">ধাবা</text>
 
             <!-- Steaming Clay Kulhad beside red circle -->
-            <g transform="translate(166, 12)">
+            <g class="hero-floating-kulhad" transform="translate(166, 12)">
               <path class="steam-wisp" d="M26 24C21 15 31 9 25 1" stroke="#F0B43C" stroke-width="3" stroke-linecap="round" fill="none"/>
               <path class="steam-wisp steam-wisp--delay" d="M40 24C35 15 45 9 39 1" stroke="#FBF6EE" stroke-width="2.6" stroke-linecap="round" fill="none"/>
               <path class="steam-wisp" d="M54 25C50 17 58 11 53 3" stroke="#F0B43C" stroke-width="2.4" stroke-linecap="round" fill="none"/>
@@ -1223,9 +1861,11 @@
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn--primary" href="https://wa.me/916289631525?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20%E0%A6%9A%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B0%20%E0%A6%A7%E0%A6%BE%E0%A6%AC%E0%A6%BE%20%E0%A6%B6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%AC%E0%A7%81%E0%A6%95%E0%A6%BF%E0%A6%82%20%E0%A6%AC%E0%A6%BE%20%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer">
-              <span lang="en">WhatsApp</span>-এ বুকিং<span class="sr-only"> (নতুন ট্যাবে খোলে)</span>
-            </a>
+            <span class="hero-cta-glow">
+              <a class="btn btn--primary" href="https://wa.me/916289631525?text=%E0%A6%A8%E0%A6%AE%E0%A6%B8%E0%A7%8D%E0%A6%95%E0%A6%BE%E0%A6%B0%20%E0%A6%9A%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A7%87%E0%A6%B0%20%E0%A6%A7%E0%A6%BE%E0%A6%AC%E0%A6%BE%20%E0%A6%B6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AE%E0%A6%A8%E0%A6%97%E0%A6%B0%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%AC%E0%A7%81%E0%A6%95%E0%A6%BF%E0%A6%82%20%E0%A6%AC%E0%A6%BE%20%E0%A6%A4%E0%A6%A5%E0%A7%8D%E0%A6%AF%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer">
+                <span lang="en">WhatsApp</span>-এ বুকিং<span class="sr-only"> (নতুন ট্যাবে খোলে)</span>
+              </a>
+            </span>
             <a class="btn btn--outline-light" href="#menu">মেনু দেখুন</a>
           </div>
         </div>
@@ -1260,7 +1900,7 @@
 
             <!-- Wooden table & hero steaming kulhad -->
             <rect x="24" y="254" width="332" height="16" rx="6" fill="#6F3E22"/>
-            <g transform="translate(138, 118)">
+            <g class="hero-floating-kulhad" transform="translate(138, 118)">
               <path class="steam-wisp" d="M32 32C25 20 39 11 31 0" stroke="#F0B43C" stroke-width="3.5" stroke-linecap="round" fill="none"/>
               <path class="steam-wisp steam-wisp--delay" d="M52 30C45 18 59 9 51 0" stroke="#FBF6EE" stroke-width="3" stroke-linecap="round" fill="none"/>
               <path class="steam-wisp" d="M72 34C66 22 78 13 71 2" stroke="#F0B43C" stroke-width="2.8" stroke-linecap="round" fill="none"/>
@@ -1277,9 +1917,13 @@
 
     <!-- 2. FILTERABLE MENU -->
     <!-- Maintenance note: All menu inquiry links use primary WhatsApp number 916289631525 (062896 31525) so links work without JS. -->
-    <section id="menu" class="section" aria-labelledby="menu-title">
+    <section id="menu" class="section" data-scroll-section data-reveal-group aria-labelledby="menu-title">
+      <div class="section-decor-layer" aria-hidden="true">
+        <span class="parallax-decor parallax-decor--orb parallax-decor--top-right"></span>
+        <span class="parallax-decor parallax-decor--orb parallax-decor--bottom-left"></span>
+      </div>
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal-item" style="--ri: 0">
           <span class="section-eyebrow">সম্পূর্ণ মেনু</span>
           <h2 id="menu-title">আমাদের ৮০টি চা, পানীয় ও স্ন্যাক্স</h2>
           <p class="section-lead">
@@ -1428,10 +2072,21 @@
       </div>
     </section>
 
+    <div class="section-divider section-divider--to-alt" aria-hidden="true">
+      <svg viewBox="0 0 1200 44" preserveAspectRatio="none">
+        <path d="M0,18 Q300,44 600,18 T1200,18 L1200,44 L0,44 Z" fill="currentColor"/>
+        <path d="M0,18 Q300,44 600,18 T1200,18" stroke="#F0B43C" stroke-width="2" fill="none" stroke-dasharray="6 8"/>
+      </svg>
+    </div>
+
     <!-- 3. PICNIC & EVENT PACKAGES -->
-    <section id="packages" class="section section--alt" aria-labelledby="packages-title">
+    <section id="packages" class="section section--alt" data-scroll-section data-reveal-group aria-labelledby="packages-title">
+      <div class="section-decor-layer" aria-hidden="true">
+        <span class="parallax-decor parallax-decor--orb parallax-decor--top-right"></span>
+        <span class="parallax-decor parallax-decor--orb parallax-decor--bottom-left"></span>
+      </div>
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal-item" style="--ri: 0">
           <span class="section-eyebrow">পিকনিক ও ইভেন্ট</span>
           <h2 id="packages-title">পিকনিক ও অনুষ্ঠান প্যাকেজ</h2>
           <p class="section-lead">
@@ -1439,7 +2094,7 @@
           </p>
         </div>
 
-        <div class="package-banner">
+        <div class="package-banner reveal-item" style="--ri: 1">
           <div class="package-banner__item">
             <span class="package-banner__label">ধারণক্ষমতা</span>
             <strong>১০০–৩০০ জন</strong>
@@ -1456,7 +2111,7 @@
 
         <div class="packages-grid">
           <!-- Chicken Package -->
-          <article class="package-card">
+          <article class="package-card reveal-item" style="--ri: 2">
             <div>
               <h3>চিকেন প্যাকেজ</h3>
               <span class="package-card__price">₹৭০০/জন</span>
@@ -1471,7 +2126,7 @@
           </article>
 
           <!-- Mutton Package -->
-          <article class="package-card">
+          <article class="package-card reveal-item" style="--ri: 3">
             <div>
               <h3>মাটন প্যাকেজ</h3>
               <span class="package-card__price">₹৮০০/জন</span>
@@ -1487,7 +2142,7 @@
           </article>
 
           <!-- Royal Mutton + Fish Package -->
-          <article class="package-card">
+          <article class="package-card reveal-item" style="--ri: 4">
             <div>
               <h3>রয়্যাল মাটন + ফিশ প্যাকেজ</h3>
               <span class="package-card__price">₹৮৫০/জন</span>
@@ -1505,10 +2160,21 @@
       </div>
     </section>
 
-    <!-- 4. GALLERY (4 REAL SLOT PHOTOS + 8 GALLERY PHOTOS + 4 PENDING PLACEHOLDERS) -->
-    <section id="gallery" class="section" aria-labelledby="gallery-title">
+    <div class="section-divider section-divider--to-evening" aria-hidden="true">
+      <svg viewBox="0 0 1200 44" preserveAspectRatio="none">
+        <path d="M0,12 Q300,42 600,16 T1200,14 L1200,44 L0,44 Z" fill="currentColor"/>
+        <path d="M0,12 Q300,42 600,16 T1200,14" stroke="#F0C75E" stroke-width="2" fill="none"/>
+      </svg>
+    </div>
+
+    <!-- 4. GALLERY (DEEP EVENING SECTION: 3D COVERFLOW CAROUSEL + 16-CARD GALLERY GRID) -->
+    <section id="gallery" class="section section--evening" data-reveal-group aria-labelledby="gallery-title">
+      <div class="section-decor-layer" aria-hidden="true">
+        <span class="parallax-decor parallax-decor--orb parallax-decor--top-right"></span>
+        <span class="parallax-decor parallax-decor--orb parallax-decor--bottom-left"></span>
+      </div>
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal-item" style="--ri: 0">
           <span class="section-eyebrow">গ্যালারি</span>
           <h2 id="gallery-title">চায়ের ধাবা শ্যামনগরের পরিবেশ</h2>
           <p class="section-lead">
@@ -1516,81 +2182,132 @@
           </p>
         </div>
 
-        <div class="gallery-grid">
+        <!-- 3D Coverflow Carousel ("৩ডি গ্যালারি") -->
+        <div id="gallery-coverflow" class="coverflow-section reveal-item" style="--ri: 1" data-scroll-section role="region" aria-roledescription="ক্যারোসেল" aria-label="৩ডি গ্যালারি ফটো ক্যারোসেল">
+          <div class="coverflow-header">
+            <h3 class="coverflow-title">৩ডি গ্যালারি</h3>
+            <p class="coverflow-hint">স্ক্রল করুন বা ডানে-বামে সোয়াইপ করুন</p>
+          </div>
+
+          <div class="coverflow-viewport" tabindex="0" role="group" aria-label="৩ডি ফটো ক্যারোসেল — বাম বা ডান তীর কী চেপে ছবি বদলান">
+            <div class="coverflow-track">
+              <figure class="coverflow-slide" style="--i: 0" role="group" aria-roledescription="স্লাইড" aria-label="১ এর ৬: সন্ধ্যার আলোকসজ্জা ও বাগানে বসার পরিবেশ">
+                <img src="assets/photos/photo-02.jpg" alt="সন্ধ্যায় রঙিন আলো, বাগান ও খোলা বসার জায়গাসহ চায়ের ধাবা" width="260" height="260" loading="eager" decoding="async">
+                <figcaption>সন্ধ্যার আলোকসজ্জা ও বাগানে বসার পরিবেশ</figcaption>
+              </figure>
+              <figure class="coverflow-slide" style="--i: 1" role="group" aria-roledescription="স্লাইড" aria-label="২ এর ৬: আলোকিত দোতলা বাঁশের মাচায় বসার ব্যবস্থা">
+                <img src="assets/photos/photo-05.jpg" alt="রাতের উষ্ণ আলোয় সাজানো দোতলা বাঁশের মাচা ও বসার জায়গা" width="260" height="260" loading="lazy" decoding="async">
+                <figcaption>আলোকিত দোতলা বাঁশের মাচায় বসার ব্যবস্থা</figcaption>
+              </figure>
+              <figure class="coverflow-slide" style="--i: 2" role="group" aria-roledescription="স্লাইড" aria-label="৩ এর ৬: ওপরের তলার বাঁশের বারান্দা ও রাতের বাগান">
+                <img src="assets/photos/photo-08.jpg" alt="রঙিন বাঁশের রেলিং ও টেরাকোটা ঘণ্টা সাজানো ওপরের তলার ঢাকা বারান্দা থেকে রাতের বাগানের দৃশ্য" width="260" height="260" loading="lazy" decoding="async">
+                <figcaption>ওপরের তলার বাঁশের বারান্দা ও রাতের বাগান</figcaption>
+              </figure>
+              <figure class="coverflow-slide" style="--i: 3" role="group" aria-roledescription="স্লাইড" aria-label="৪ এর ৬: সন্ধ্যার আলোকসজ্জা ও দোতলা বসার পরিবেশ">
+                <img src="assets/photos/photo-13.webp" alt="সন্ধ্যায় আলোয় সাজানো দোতলা বসার জায়গা ও আলোকিত গাছ" width="260" height="260" loading="lazy" decoding="async">
+                <figcaption>সন্ধ্যার আলোকসজ্জা ও দোতলা বসার পরিবেশ</figcaption>
+              </figure>
+              <figure class="coverflow-slide" style="--i: 4" role="group" aria-roledescription="স্লাইড" aria-label="৫ এর ৬: রঙিন বেলুন ও মঞ্চসহ অনুষ্ঠানের সাজানো আসর">
+                <img src="assets/photos/photo-04.jpg" alt="সন্ধ্যায় ম্যারুন কাপড়ে সাজানো টেবিল-চেয়ার, বেলুন ও মঞ্চসহ অনুষ্ঠানের আয়োজন" width="260" height="260" loading="lazy" decoding="async">
+                <figcaption>রঙিন বেলুন ও মঞ্চসহ অনুষ্ঠানের সাজানো আসর</figcaption>
+              </figure>
+              <figure class="coverflow-slide" style="--i: 5" role="group" aria-roledescription="স্লাইড" aria-label="৬ এর ৬: ছোটদের খেলার জায়গা — ট্র্যাম্পোলিন ও বাগানের পরিবেশ">
+                <img src="assets/photos/photo-11.webp" alt="বাগানের ভেতর শিশুদের খেলার রঙিন ট্র্যাম্পোলিন ও বসার ছাতা" width="260" height="260" loading="lazy" decoding="async">
+                <figcaption>ছোটদের খেলার জায়গা — ট্র্যাম্পোলিন ও বাগানের পরিবেশ</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="coverflow-controls">
+            <button type="button" class="carousel-btn carousel-btn--prev" aria-label="আগের ছবি">← আগের</button>
+            <div class="carousel-dots" role="group" aria-label="ছবি নির্বাচন করুন">
+              <button type="button" class="carousel-dot" data-slide-index="0" aria-label="ছবি ১ দেখুন" aria-pressed="true"><span class="carousel-dot__pip" aria-hidden="true"></span></button>
+              <button type="button" class="carousel-dot" data-slide-index="1" aria-label="ছবি ২ দেখুন" aria-pressed="false"><span class="carousel-dot__pip" aria-hidden="true"></span></button>
+              <button type="button" class="carousel-dot" data-slide-index="2" aria-label="ছবি ৩ দেখুন" aria-pressed="false"><span class="carousel-dot__pip" aria-hidden="true"></span></button>
+              <button type="button" class="carousel-dot" data-slide-index="3" aria-label="ছবি ৪ দেখুন" aria-pressed="false"><span class="carousel-dot__pip" aria-hidden="true"></span></button>
+              <button type="button" class="carousel-dot" data-slide-index="4" aria-label="ছবি ৫ দেখুন" aria-pressed="false"><span class="carousel-dot__pip" aria-hidden="true"></span></button>
+              <button type="button" class="carousel-dot" data-slide-index="5" aria-label="ছবি ৬ দেখুন" aria-pressed="false"><span class="carousel-dot__pip" aria-hidden="true"></span></button>
+            </div>
+            <button type="button" class="carousel-btn carousel-btn--next" aria-label="পরের ছবি">পরের →</button>
+          </div>
+          <p class="carousel-status" id="coverflow-status" aria-live="polite" aria-atomic="true">ছবি ১ / ৬: সন্ধ্যার আলোকসজ্জা ও বাগানে বসার পরিবেশ</p>
+        </div>
+
+        <div id="gallery-grid-wrap" class="gallery-grid" data-scroll-section>
           <!-- photo-slot: evening-lights | photo-02.jpg -->
-          <figure class="gallery-card" data-photo-slot="evening-lights">
+          <figure class="gallery-card" style="--i: 0" data-photo-slot="evening-lights">
             <img class="gallery-photo" src="assets/photos/photo-02.jpg" alt="সন্ধ্যায় রঙিন আলো, বাগান ও খোলা বসার জায়গাসহ চায়ের ধাবা" width="260" height="260" loading="lazy" decoding="async">
             <figcaption>সন্ধ্যার আলোকসজ্জা ও বাগানে বসার পরিবেশ</figcaption>
           </figure>
 
           <!-- photo-slot: treehouse-seating | photo-08.jpg -->
-          <figure class="gallery-card" data-photo-slot="treehouse-seating">
+          <figure class="gallery-card" style="--i: 1" data-photo-slot="treehouse-seating">
             <img class="gallery-photo" src="assets/photos/photo-08.jpg" alt="রঙিন বাঁশের রেলিং ও টেরাকোটা ঘণ্টা সাজানো ওপরের তলার ঢাকা বারান্দা থেকে রাতের বাগানের দৃশ্য" width="260" height="260" loading="lazy" decoding="async">
             <figcaption>ওপরের তলার বাঁশের বারান্দা ও রাতের বাগান</figcaption>
           </figure>
 
           <!-- photo-slot: kids-park | photo-11.webp -->
-          <figure class="gallery-card" data-photo-slot="kids-park">
+          <figure class="gallery-card" style="--i: 2" data-photo-slot="kids-park">
             <img class="gallery-photo" src="assets/photos/photo-11.webp" alt="বাগানের ভেতর শিশুদের খেলার রঙিন ট্র্যাম্পোলিন ও বসার ছাতা" width="260" height="260" loading="lazy" decoding="async">
             <figcaption>ছোটদের খেলার জায়গা — ট্র্যাম্পোলিন ও বাগানের পরিবেশ</figcaption>
           </figure>
 
           <!-- photo-slot: event-setup | photo-04.jpg -->
-          <figure class="gallery-card" data-photo-slot="event-setup">
+          <figure class="gallery-card" style="--i: 3" data-photo-slot="event-setup">
             <img class="gallery-photo" src="assets/photos/photo-04.jpg" alt="সন্ধ্যায় ম্যারুন কাপড়ে সাজানো টেবিল-চেয়ার, বেলুন ও মঞ্চসহ অনুষ্ঠানের আয়োজন" width="260" height="260" loading="lazy" decoding="async">
             <figcaption>রঙিন বেলুন ও মঞ্চসহ অনুষ্ঠানের সাজানো আসর</figcaption>
           </figure>
 
           <!-- gallery photo 1: photo-05.jpg -->
-          <figure class="gallery-card">
+          <figure class="gallery-card" style="--i: 4">
             <img class="gallery-photo" src="assets/photos/photo-05.jpg" alt="রাতের উষ্ণ আলোয় সাজানো দোতলা বাঁশের মাচা ও বসার জায়গা" width="260" height="260" loading="lazy" decoding="async">
             <figcaption>আলোকিত দোতলা বাঁশের মাচায় বসার ব্যবস্থা</figcaption>
           </figure>
 
           <!-- gallery photo 2: photo-13.webp -->
-          <figure class="gallery-card">
+          <figure class="gallery-card" style="--i: 5">
             <img class="gallery-photo" src="assets/photos/photo-13.webp" alt="সন্ধ্যায় আলোয় সাজানো দোতলা বসার জায়গা ও আলোকিত গাছ" width="260" height="260" loading="lazy" decoding="async">
             <figcaption>সন্ধ্যার আলোকসজ্জা ও দোতলা বসার পরিবেশ</figcaption>
           </figure>
 
           <!-- gallery photo 3: photo-09.webp -->
-          <figure class="gallery-card">
+          <figure class="gallery-card" style="--i: 6">
             <img class="gallery-photo" src="assets/photos/photo-09.webp" alt="সবুজ গাছপালার মাঝে রঙিন জালি-রেলিং দেওয়া দোতলা ঢাকা বসার জায়গা" width="260" height="260" loading="lazy" decoding="async">
             <figcaption>বাগানের মাঝে দোতলা রঙিন বসার জায়গা</figcaption>
           </figure>
 
           <!-- gallery photo 4: photo-03.jpg -->
-          <figure class="gallery-card">
+          <figure class="gallery-card" style="--i: 7">
             <img class="gallery-photo" src="assets/photos/photo-03.jpg" alt="রাতের আলোয় গাছের ডালপালার ওপর থেকে দেখা বাগানের ছাতা ও টেবিলের দৃশ্য" width="260" height="260" loading="lazy" decoding="async">
             <figcaption>রাতের রঙিন আলোয় খোলা আড্ডার কোণ</figcaption>
           </figure>
 
           <!-- gallery photo 5: photo-10.webp -->
-          <figure class="gallery-card">
+          <figure class="gallery-card" style="--i: 8">
             <img class="gallery-photo" src="assets/photos/photo-10.webp" alt="টাইলস বাঁধানো বাগানে শিশুদের নীল-কমলা-সবুজ স্লিপ ও পেছনে গাছপালা" width="260" height="260" loading="lazy" decoding="async">
             <figcaption>বাচ্চাদের খেলার পার্কে রঙিন স্লিপ</figcaption>
           </figure>
 
           <!-- gallery photo 6: photo-12.webp -->
-          <figure class="gallery-card">
+          <figure class="gallery-card" style="--i: 9">
             <img class="gallery-photo" src="assets/photos/photo-12.webp" alt="বাগানে শিশুদের দোলনা, ঘূর্ণি আসন ও দোতলা বসার ছাউনি" width="260" height="260" loading="lazy" decoding="async">
             <figcaption>শিশুদের দোলনা ও খেলার পার্ক</figcaption>
           </figure>
 
           <!-- gallery photo 7: photo-07.webp -->
-          <figure class="gallery-card">
+          <figure class="gallery-card" style="--i: 10">
             <img class="gallery-photo" src="assets/photos/photo-07.webp" alt="শিশুদের খেলার জায়গার তিনটি ছবির কোলাজ—দোলনা, মেরি-গো-রাউন্ড ও ট্র্যাম্পোলিন" width="260" height="260" loading="lazy" decoding="async">
             <figcaption>বাচ্চাদের খেলার পার্ক—দোলনা ও ট্র্যাম্পোলিন</figcaption>
           </figure>
 
           <!-- gallery photo 8: photo-01.webp -->
-          <figure class="gallery-card">
+          <figure class="gallery-card" style="--i: 11">
             <img class="gallery-photo" src="assets/photos/photo-01.webp" alt="দিনের আলোয় গাছপালা ঘেরা ও বৃষ্টির ভেজা ইটের চত্বর" width="260" height="260" loading="lazy" decoding="async">
             <figcaption>সবুজ গাছপালা ও খোলা ইটের চত্বর</figcaption>
           </figure>
 
           <!-- photo-slot: hero-ambience | pending client photo -->
-          <figure class="gallery-card" data-photo-slot="hero-ambience">
+          <figure class="gallery-card" style="--i: 12" data-photo-slot="hero-ambience">
             <div class="gallery-slot gallery-slot--ambience">
               <svg class="gallery-slot__svg" viewBox="0 0 120 90" aria-hidden="true">
                 <circle cx="28" cy="48" r="18" fill="#5D8753"/>
@@ -1608,7 +2325,7 @@
           </figure>
 
           <!-- photo-slot: kulhad-tea | pending client photo -->
-          <figure class="gallery-card" data-photo-slot="kulhad-tea">
+          <figure class="gallery-card" style="--i: 13" data-photo-slot="kulhad-tea">
             <div class="gallery-slot gallery-slot--kulhad">
               <svg class="gallery-slot__svg" viewBox="0 0 120 90" aria-hidden="true">
                 <path class="steam-wisp" d="M50 24C46 16 54 10 50 3" stroke="#F0B43C" stroke-width="3" stroke-linecap="round" fill="none"/>
@@ -1624,7 +2341,7 @@
           </figure>
 
           <!-- photo-slot: food-spread | pending client photo -->
-          <figure class="gallery-card" data-photo-slot="food-spread">
+          <figure class="gallery-card" style="--i: 14" data-photo-slot="food-spread">
             <div class="gallery-slot gallery-slot--food">
               <svg class="gallery-slot__svg" viewBox="0 0 120 90" aria-hidden="true">
                 <ellipse cx="60" cy="58" rx="40" ry="18" fill="#FBF6EE" stroke="#F0B43C" stroke-width="2"/>
@@ -1639,7 +2356,7 @@
           </figure>
 
           <!-- photo-slot: exterior-parking | pending client photo -->
-          <figure class="gallery-card" data-photo-slot="exterior-parking">
+          <figure class="gallery-card" style="--i: 15" data-photo-slot="exterior-parking">
             <div class="gallery-slot gallery-slot--parking">
               <svg class="gallery-slot__svg" viewBox="0 0 120 90" aria-hidden="true">
                 <rect x="20" y="20" width="24" height="24" rx="4" fill="#F0B43C"/>
@@ -1658,10 +2375,21 @@
       </div>
     </section>
 
+    <div class="section-divider section-divider--from-evening" aria-hidden="true">
+      <svg viewBox="0 0 1200 44" preserveAspectRatio="none">
+        <path d="M0,22 Q300,0 600,24 T1200,18 L1200,44 L0,44 Z" fill="currentColor"/>
+        <path d="M0,22 Q300,0 600,24 T1200,18" stroke="#F0C75E" stroke-width="2" fill="none" stroke-dasharray="4 10"/>
+      </svg>
+    </div>
+
     <!-- 5. ABOUT, AMENITIES & DIRECTIONS -->
-    <section id="about" class="section section--alt" aria-labelledby="about-title">
+    <section id="about" class="section section--alt" data-scroll-section data-reveal-group aria-labelledby="about-title">
+      <div class="section-decor-layer" aria-hidden="true">
+        <span class="parallax-decor parallax-decor--orb parallax-decor--top-right"></span>
+        <span class="parallax-decor parallax-decor--orb parallax-decor--bottom-left"></span>
+      </div>
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal-item" style="--ri: 0">
           <span class="section-eyebrow">আমাদের সম্পর্কে</span>
           <h2 id="about-title">সুবিধাসমূহ, যাতায়াত ও কাছাকাছি দর্শনীয় স্থান</h2>
           <p class="section-lead">
@@ -1670,7 +2398,7 @@
         </div>
 
         <div class="amenities-grid">
-          <article class="amenity-card">
+          <article class="amenity-card reveal-item" style="--ri: 1">
             <svg class="amenity-card__icon" viewBox="0 0 64 64" aria-hidden="true">
               <circle cx="24" cy="26" r="14" fill="#4B7443"/>
               <circle cx="42" cy="28" r="12" fill="#5D8753"/>
@@ -1682,7 +2410,7 @@
             <p>কল্যাণী এক্সপ্রেসওয়ের পাশে খোলামেলা বাগান — মুক্ত বাতাসে আড্ডা ও বিশ্রামের পরিবেশ।</p>
           </article>
 
-          <article class="amenity-card">
+          <article class="amenity-card reveal-item" style="--ri: 2">
             <svg class="amenity-card__icon" viewBox="0 0 64 64" aria-hidden="true">
               <polygon points="32,6 10,24 54,24" fill="#6F3E22"/>
               <rect x="16" y="24" width="32" height="16" fill="#9E5B34"/>
@@ -1694,7 +2422,7 @@
             <p>বাঁশ ও প্রাকৃতিক সাজে তৈরি উঁচু ট্রি-হাউস স্টাইল বসার জায়গা।</p>
           </article>
 
-          <article class="amenity-card">
+          <article class="amenity-card reveal-item" style="--ri: 3">
             <svg class="amenity-card__icon" viewBox="0 0 64 64" aria-hidden="true">
               <path d="M6 14 Q32 28 58 14" stroke="#6F3E22" stroke-width="2" fill="none"/>
               <circle cx="18" cy="19" r="3.5" fill="#F0B43C"/>
@@ -1708,7 +2436,7 @@
             <p>সন্ধ্যার পর রঙিন ছাতা এবং উষ্ণ টুনি লাইটের মনোরম আলোকসজ্জা।</p>
           </article>
 
-          <article class="amenity-card amenity-card--park amenity-card--wide">
+          <article class="amenity-card amenity-card--park amenity-card--wide reveal-item" style="--ri: 4">
             <svg class="amenity-card__icon" viewBox="0 0 64 64" aria-hidden="true">
               <rect x="6" y="52" width="52" height="6" rx="3" fill="#6F3E22"/>
               <path d="M14 52L22 16L30 52" stroke="#B82925" stroke-width="3" fill="none"/>
@@ -1756,7 +2484,7 @@
             </ul>
           </article>
 
-          <article class="amenity-card">
+          <article class="amenity-card reveal-item" style="--ri: 5">
             <svg class="amenity-card__icon" viewBox="0 0 64 64" aria-hidden="true">
               <rect x="8" y="10" width="22" height="22" rx="4" fill="#6F3E22"/>
               <text x="19" y="26" text-anchor="middle" fill="#FFFFFF" font-family="'Baloo Da 2', sans-serif" font-size="14" font-weight="700">P</text>
@@ -1768,7 +2496,7 @@
             <p>বাইকে পার্কিং এবং বাইরে চার চাকা গাড়ি পার্কিংয়ের সুব্যবস্থা রয়েছে।</p>
           </article>
 
-          <article class="amenity-card">
+          <article class="amenity-card reveal-item" style="--ri: 6">
             <svg class="amenity-card__icon" viewBox="0 0 64 64" aria-hidden="true">
               <path d="M12 22L44 14L50 28L18 36Z" fill="#6F3E22"/>
               <circle cx="48" cy="22" r="4" fill="#B82925"/>
@@ -1778,7 +2506,7 @@
             <p>সিসিটিভি সিকিউরিটি ব্যবস্থা রয়েছে।</p>
           </article>
 
-          <article class="amenity-card">
+          <article class="amenity-card reveal-item" style="--ri: 7">
             <svg class="amenity-card__icon" viewBox="0 0 64 64" aria-hidden="true">
               <circle cx="32" cy="32" r="22" fill="#F3E6D3" stroke="#6F3E22" stroke-width="2.5"/>
               <path d="M32 16C26 24 23 30 23 35C23 40 27 44 32 44C37 44 41 40 41 35C41 30 38 24 32 16Z" fill="#B82925"/>
@@ -1831,10 +2559,21 @@
       </div>
     </section>
 
+    <div class="section-divider section-divider--to-cream" aria-hidden="true">
+      <svg viewBox="0 0 1200 44" preserveAspectRatio="none">
+        <path d="M0,16 Q300,42 600,16 T1200,16 L1200,44 L0,44 Z" fill="currentColor"/>
+        <path d="M0,16 Q300,42 600,16 T1200,16" stroke="#B82925" stroke-width="1.8" fill="none" stroke-dasharray="8 8"/>
+      </svg>
+    </div>
+
     <!-- 6. CONTACT -->
-    <section id="contact" class="section" aria-labelledby="contact-title">
+    <section id="contact" class="section" data-scroll-section data-reveal-group aria-labelledby="contact-title">
+      <div class="section-decor-layer" aria-hidden="true">
+        <span class="parallax-decor parallax-decor--orb parallax-decor--top-right"></span>
+        <span class="parallax-decor parallax-decor--orb parallax-decor--bottom-left"></span>
+      </div>
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal-item" style="--ri: 0">
           <span class="section-eyebrow">যোগাযোগ</span>
           <h2 id="contact-title">ঠিকানা, সময়সূচি ও সরাসরি বুকিং</h2>
           <p class="section-lead">
@@ -1843,7 +2582,7 @@
         </div>
 
         <div class="contact-grid">
-          <div class="contact-card">
+          <div class="contact-card reveal-item" style="--ri: 1">
             <h3>ঠিকানা ও খোলার সময়</h3>
             <dl class="contact-dl">
               <div>
@@ -1869,7 +2608,7 @@
             </dl>
           </div>
 
-          <div class="contact-card">
+          <div class="contact-card reveal-item" style="--ri: 2">
             <h3>সরাসরি <span lang="en">WhatsApp</span> ও ফোন নম্বর</h3>
             <div class="contact-actions">
               <a class="btn btn--primary" href="https://wa.me/916289631525" target="_blank" rel="noopener noreferrer"><span lang="en">WhatsApp</span>-এ বুকিং (062896 31525)<span class="sr-only"> (নতুন ট্যাবে খোলে)</span></a>
@@ -2051,6 +2790,344 @@
           }
         });
       });
+
+      // Motion Engine: rAF Scroll Progress (--sp) + IntersectionObserver (.in-view / .anim-paused)
+      var reduceMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      var prefersReducedMotion = !!(reduceMotionQuery && reduceMotionQuery.matches);
+      var header = document.querySelector('.site-header');
+      var ambientBg = document.querySelector('.ambient-bg');
+      var scrollSections = Array.prototype.slice.call(document.querySelectorAll('[data-scroll-section]'));
+      var animScopes = Array.prototype.slice.call(document.querySelectorAll('[data-anim-scope]'));
+
+      function clamp(val, min, max) {
+        return val < min ? min : (val > max ? max : val);
+      }
+
+      // Pause ambient background when tab is hidden to save battery
+      if (ambientBg && typeof document.hidden !== 'undefined') {
+        document.addEventListener('visibilitychange', function () {
+          ambientBg.classList.toggle('anim-paused', document.hidden);
+        });
+      }
+
+      // IntersectionObserver for reveals (.in-view) and offscreen animation pause (.anim-paused)
+      if ('IntersectionObserver' in window) {
+        var revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0, rootMargin: '0px 0px -2% 0px' });
+
+        var revealItems = Array.prototype.slice.call(document.querySelectorAll('.reveal-item'));
+        revealItems.forEach(function (el) {
+          revealObserver.observe(el);
+        });
+
+        var scrollActiveObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            entry.target.classList.toggle('in-view', entry.isIntersecting);
+          });
+        }, { threshold: 0.01 });
+
+        scrollSections.forEach(function (el) {
+          scrollActiveObserver.observe(el);
+        });
+
+        var animObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            entry.target.classList.toggle('anim-paused', !entry.isIntersecting);
+          });
+        }, { threshold: 0.01 });
+
+        animScopes.forEach(function (el) {
+          animObserver.observe(el);
+        });
+      } else {
+        var revealItems = document.querySelectorAll('.reveal-item');
+        for (var k = 0; k < revealItems.length; k++) {
+          revealItems[k].classList.add('is-revealed');
+        }
+        scrollSections.forEach(function (el) {
+          el.classList.add('in-view');
+        });
+      }
+
+      // 3D Coverflow Carousel Controller (scroll-scrub + pointer swipe + buttons + dots + keyboard)
+      var coverflowSection = document.getElementById('gallery-coverflow');
+      var coverflowViewport = coverflowSection ? coverflowSection.querySelector('.coverflow-viewport') : null;
+      var coverflowTrack = coverflowSection ? coverflowSection.querySelector('.coverflow-track') : null;
+      var coverflowSlides = coverflowTrack ? Array.prototype.slice.call(coverflowTrack.querySelectorAll('.coverflow-slide')) : [];
+      var prevBtn = coverflowSection ? coverflowSection.querySelector('.carousel-btn--prev') : null;
+      var nextBtn = coverflowSection ? coverflowSection.querySelector('.carousel-btn--next') : null;
+      var dotBtns = coverflowSection ? Array.prototype.slice.call(coverflowSection.querySelectorAll('.carousel-dot')) : [];
+      var statusEl = document.getElementById('coverflow-status');
+      var slideCount = coverflowSlides.length;
+      var slideCaptions = coverflowSlides.map(function (slide) {
+        var cap = slide.querySelector('figcaption');
+        return cap ? cap.textContent.trim() : '';
+      });
+
+      var currentSp = 0.5;
+      var manualShift = 0;
+      var activeSlideIndex = -1;
+      var snapTimer = null;
+
+      function getScrollBase(sp) {
+        return clamp((sp - 0.14) / 0.72, 0, 1) * (slideCount - 1);
+      }
+
+      function syncCarouselUI(pos, announce) {
+        if (!slideCount) return;
+        var nearest = Math.round(clamp(pos, 0, slideCount - 1));
+        var changed = nearest !== activeSlideIndex;
+        if (changed || announce) {
+          activeSlideIndex = nearest;
+          coverflowSlides.forEach(function (slide, idx) {
+            slide.classList.toggle('is-active', idx === activeSlideIndex);
+          });
+          dotBtns.forEach(function (dot, idx) {
+            dot.setAttribute('aria-pressed', idx === activeSlideIndex ? 'true' : 'false');
+          });
+          if (statusEl) {
+            var bengaliNums = ['১', '২', '৩', '৪', '৫', '৬'];
+            var labelNum = bengaliNums[activeSlideIndex] || String(activeSlideIndex + 1);
+            var totalNum = bengaliNums[slideCount - 1] || String(slideCount);
+            var newText = 'ছবি ' + labelNum + ' / ' + totalNum + ': ' + slideCaptions[activeSlideIndex];
+            if (statusEl.textContent !== newText) {
+              statusEl.setAttribute('aria-live', announce ? 'polite' : 'off');
+              statusEl.textContent = newText;
+            }
+          }
+        }
+      }
+
+      function triggerSnapClass() {
+        if (!coverflowTrack || prefersReducedMotion) return;
+        coverflowTrack.classList.add('is-snapping');
+        if (snapTimer) {
+          clearTimeout(snapTimer);
+        }
+        snapTimer = setTimeout(function () {
+          coverflowTrack.classList.remove('is-snapping');
+        }, 400);
+      }
+
+      function goToSlide(targetIdx, announce) {
+        if (!coverflowSection || !slideCount) return;
+        var wrapped = ((targetIdx % slideCount) + slideCount) % slideCount;
+        if (prefersReducedMotion && coverflowSlides[wrapped]) {
+          coverflowSlides[wrapped].scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
+          syncCarouselUI(wrapped, announce);
+          return;
+        }
+        var scrollBase = getScrollBase(currentSp);
+        manualShift = wrapped - scrollBase;
+        coverflowSection.style.setProperty('--manual-shift', manualShift.toFixed(4));
+        triggerSnapClass();
+        syncCarouselUI(wrapped, announce);
+      }
+
+      if (coverflowSection && slideCount) {
+        coverflowSection.style.setProperty('--manual-shift', '0');
+
+        if (prevBtn) {
+          prevBtn.addEventListener('click', function () {
+            var cur = prefersReducedMotion ? (activeSlideIndex >= 0 ? activeSlideIndex : 0)
+              : Math.round(clamp(getScrollBase(currentSp) + manualShift, 0, slideCount - 1));
+            goToSlide(cur - 1, true);
+          });
+        }
+
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () {
+            var cur = prefersReducedMotion ? (activeSlideIndex >= 0 ? activeSlideIndex : 0)
+              : Math.round(clamp(getScrollBase(currentSp) + manualShift, 0, slideCount - 1));
+            goToSlide(cur + 1, true);
+          });
+        }
+
+        dotBtns.forEach(function (dot) {
+          dot.addEventListener('click', function () {
+            var idx = parseInt(dot.getAttribute('data-slide-index'), 10);
+            if (!isNaN(idx)) {
+              goToSlide(idx, true);
+            }
+          });
+        });
+
+        coverflowSlides.forEach(function (slide, idx) {
+          slide.addEventListener('click', function () {
+            if (!draggingMoved) {
+              goToSlide(idx, true);
+            }
+          });
+        });
+
+        if (coverflowViewport) {
+          coverflowViewport.addEventListener('keydown', function (e) {
+            var cur = prefersReducedMotion ? (activeSlideIndex >= 0 ? activeSlideIndex : 0)
+              : Math.round(clamp(getScrollBase(currentSp) + manualShift, 0, slideCount - 1));
+            if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              goToSlide(cur - 1, true);
+            } else if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              goToSlide(cur + 1, true);
+            } else if (e.key === 'Home') {
+              e.preventDefault();
+              goToSlide(0, true);
+            } else if (e.key === 'End') {
+              e.preventDefault();
+              goToSlide(slideCount - 1, true);
+            }
+          });
+        }
+
+        // Pointer swipe drag support
+        var pointerActive = false;
+        var pointerStartX = 0;
+        var pointerStartShift = 0;
+        var draggingMoved = false;
+
+        if (coverflowViewport) {
+          coverflowViewport.addEventListener('pointerdown', function (e) {
+            if (prefersReducedMotion) return;
+            if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+            pointerActive = true;
+            draggingMoved = false;
+            pointerStartX = e.clientX;
+            pointerStartShift = manualShift;
+            coverflowViewport.classList.add('is-dragging');
+            if (coverflowTrack) coverflowTrack.classList.remove('is-snapping');
+            if (coverflowViewport.setPointerCapture) {
+              try { coverflowViewport.setPointerCapture(e.pointerId); } catch (err) {}
+            }
+          });
+
+          coverflowViewport.addEventListener('pointermove', function (e) {
+            if (!pointerActive || prefersReducedMotion) return;
+            var dx = e.clientX - pointerStartX;
+            if (Math.abs(dx) > 5) {
+              draggingMoved = true;
+            }
+            var deltaSlides = -dx / 150;
+            var scrollBase = getScrollBase(currentSp);
+            var candidatePos = clamp(scrollBase + pointerStartShift + deltaSlides, -0.35, slideCount - 0.65);
+            manualShift = candidatePos - scrollBase;
+            coverflowSection.style.setProperty('--manual-shift', manualShift.toFixed(4));
+            syncCarouselUI(candidatePos, false);
+          });
+
+          function finishDrag(e) {
+            if (!pointerActive) return;
+            pointerActive = false;
+            coverflowViewport.classList.remove('is-dragging');
+            if (coverflowViewport.releasePointerCapture && e && e.pointerId !== undefined) {
+              try { coverflowViewport.releasePointerCapture(e.pointerId); } catch (err) {}
+            }
+            if (draggingMoved) {
+              var scrollBase = getScrollBase(currentSp);
+              var dx = e ? (e.clientX - pointerStartX) : 0;
+              var curPos = scrollBase + manualShift;
+              var target = Math.round(curPos);
+              if (Math.abs(dx) > 36 && Math.abs(dx) < 110) {
+                target = dx < 0 ? Math.ceil(curPos) : Math.floor(curPos);
+              }
+              target = clamp(target, 0, slideCount - 1);
+              goToSlide(target, true);
+              setTimeout(function () { draggingMoved = false; }, 40);
+            }
+          }
+
+          coverflowViewport.addEventListener('pointerup', finishDrag);
+          coverflowViewport.addEventListener('pointercancel', finishDrag);
+        }
+      }
+
+      // Single rAF-throttled scroll loop (passive listeners, batched reads before writes)
+      var rafPending = false;
+      var scrollIdleTimer = null;
+
+      function updateScrollFrame() {
+        rafPending = false;
+        var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        var scrollY = window.scrollY || window.pageYOffset || 0;
+
+        // Read all section rects in one pass before writing CSS vars
+        var measurements = [];
+        if (!prefersReducedMotion) {
+          for (var i = 0; i < scrollSections.length; i++) {
+            var el = scrollSections[i];
+            var rect = el.getBoundingClientRect();
+            var total = vh + rect.height;
+            var p = total > 0 ? clamp((vh - rect.top) / total, 0, 1) : 0;
+            measurements.push({ el: el, p: p });
+          }
+        }
+
+        // Write phase
+        if (header) {
+          header.classList.toggle('is-scrolled', scrollY > 24);
+        }
+
+        if (!prefersReducedMotion) {
+          for (var j = 0; j < measurements.length; j++) {
+            var item = measurements[j];
+            item.el.style.setProperty('--sp', item.p.toFixed(4));
+            if (item.el === coverflowSection) {
+              currentSp = item.p;
+              var scrollBase = getScrollBase(currentSp);
+              var pos = scrollBase + manualShift;
+              if (pos < 0) {
+                manualShift = -scrollBase;
+                coverflowSection.style.setProperty('--manual-shift', manualShift.toFixed(4));
+                pos = 0;
+              } else if (pos > slideCount - 1) {
+                manualShift = (slideCount - 1) - scrollBase;
+                coverflowSection.style.setProperty('--manual-shift', manualShift.toFixed(4));
+                pos = slideCount - 1;
+              }
+              syncCarouselUI(pos, false);
+            }
+          }
+        }
+      }
+
+      function scheduleScrollUpdate() {
+        if (!prefersReducedMotion) {
+          document.documentElement.classList.add('is-scrolling');
+          if (scrollIdleTimer) clearTimeout(scrollIdleTimer);
+          scrollIdleTimer = setTimeout(function () {
+            document.documentElement.classList.remove('is-scrolling');
+          }, 180);
+        }
+
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(updateScrollFrame);
+        }
+      }
+
+      if (reduceMotionQuery && typeof reduceMotionQuery.addEventListener === 'function') {
+        reduceMotionQuery.addEventListener('change', function (e) {
+          prefersReducedMotion = e.matches;
+          if (prefersReducedMotion) {
+            document.documentElement.classList.remove('is-scrolling');
+          } else {
+            updateScrollFrame();
+          }
+        });
+      }
+
+      window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+      window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
+      updateScrollFrame();
+      if (prefersReducedMotion && coverflowSection && slideCount) {
+        syncCarouselUI(0, false);
+      }
     })();
   </script>
 </body>
